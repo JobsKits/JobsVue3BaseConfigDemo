@@ -1,0 +1,17 @@
+{
+  "name": "@jobs-vue/demos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./DemoScreen.vue": "./DemoScreen.vue" },
+  "dependencies": {
+    "@jobs-vue/advanced-list": "1.0.0",
+    "@jobs-vue/media-source-sheet": "1.0.0",
+    "@jobs-vue/shell": "1.0.0",
+    "jsbarcode": "3.12.3",
+    "pako": "2.1.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "peerDependencies": { "vue": "^3.5.46" }
+}

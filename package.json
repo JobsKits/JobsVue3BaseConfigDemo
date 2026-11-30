@@ -1,0 +1,27 @@
+{
+  "name": "jobs-vue3-base-config-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "workspaces": ["JobsByVuePackages/*"],
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test Tests",
+    "build": "vite build",
+    "preview": "vite preview",
+    "postinstall": "node Tools/Postinstall/postinstall.mjs"
+  },
+  "dependencies": {
+    "@jobs-vue/advanced-list": "1.0.0",
+    "@jobs-vue/catalog": "1.0.0",
+    "@jobs-vue/demos": "1.0.0",
+    "@jobs-vue/media-source-sheet": "1.0.0",
+    "@jobs-vue/shell": "1.0.0",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.4.0"
+  }
+}

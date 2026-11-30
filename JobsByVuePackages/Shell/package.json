@@ -1,0 +1,9 @@
+{
+  "name": "@jobs-vue/shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/preferences.js",
+  "exports": { ".": "./src/preferences.js", "./browser": "./src/browser.js", "./controls": "./src/controls.js" },
+  "peerDependencies": { "vue": "^3.5.46" }
+}
