@@ -9,7 +9,7 @@ const strokes = ref([]);
 const feedback = ref('');
 const search = ref('');
 const history = ref([]);
-const topics = ['手势解锁', '倒计时按钮', 'JobsNetworking', '数据库', '白天与黑夜', 'JobsSwiftTimer', '系统剪贴板'];
+const topics = ['手势解锁', '倒计时按钮', 'Fetch', 'IndexedDB', '白天与黑夜', '正计时', '剪贴板'];
 const results = computed(() => {
     const key = search.value.trim().toLocaleLowerCase();
     return key ? topics.filter(topic => topic.toLocaleLowerCase().includes(key)) : [];
@@ -144,7 +144,7 @@ onUnmounted(() => cancelAnimationFrame(repaint));
       </div>
     </template>
     <template v-else>
-      <input v-model="search" placeholder="输入关键词搜索" confirm-type="search" @keydown.enter.prevent="addHistory()" />
+      <input v-model="search" placeholder="输入关键词搜索示例词条" enterkeyhint="search" @keydown.enter.prevent="addHistory()" />
       <div class="lab-row">
         <button @click="addHistory()">搜索</button>
         <button class="secondary" @click="search = ''">清空输入</button>

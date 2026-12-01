@@ -1,19 +1,17 @@
 const byKind = {
     timers: [
-        'TimerDemoVC', 'JobsTimerMgrDemoVC', 'JobsCountdownDemoVC', 'JobsCountdownLayerDemoVC',
-        'JobsWorkerDemoVC', 'ClockDemoVC', 'JobsImageRotationDemoVC', 'JobsSysProgressDemoVC',
-        'JobsProgressDemoVC', 'FTDashboadDemoVC',
+        'TimerDemoVC', 'JobsCountdownDemoVC', 'JobsCountdownLayerDemoVC',
+        'JobsWorkerDemoVC', 'ClockDemoVC', 'JobsImageRotationDemoVC', 'JobsProgressDemoVC',
     ],
     input: ['JobsHandwritingDemoVC', 'JobsSwiftSearcherDemoVC'],
-    storage: ['JobsCoreDataDemoVC', 'FMDBDemoVC', 'JobsRealmDemoVC', 'WCDBDemoVC', 'ObjectBoxDemoVC'],
+    contacts: ['JobsContactIndexDemoVC'],
+    indexedDB: ['IndexedDBDemo'],
     network: [
-        'JobsNetworkingDemoVC', 'JobsWebSocketDemoVC', 'MoyaDemoVC', 'AFDemoVC',
-        'JobsNetworkingListDemoVC.requestAPI', 'JobsNetworkingListDemoVC.uploadFile',
+        'JobsNetworkingDemoVC', 'JobsWebSocketDemoVC', 'JobsNetworkingListDemoVC.requestAPI', 'JobsNetworkingListDemoVC.uploadFile',
         'JobsNetworkingListDemoVC.concurrentRequests', 'JobsNetworkingListDemoVC.downloadToLocal',
         'JobsNetworkingListDemoVC.generalRequest',
         'YTKNetworkDemoVC.GET', 'YTKNetworkDemoVC.POST', 'YTKNetworkDemoVC.PUT', 'YTKNetworkDemoVC.DELETE',
         'YTKNetworkDemoVC.PATCH', 'YTKNetworkDemoVC.HEAD', 'YTKNetworkDemoVC.OPTIONS',
-        'YTKNetworkDemoVC.CONNECT', 'YTKNetworkDemoVC.TRACE',
     ],
     tools: [
         'JobsStringCompressionDemoVC', 'JobsClipboardCueDemoVC', 'JobsRandomNumberDemoVC',
@@ -34,28 +32,18 @@ const byKind = {
     ],
     business: [
         'JobsPostDraftDemoVC', 'LGOEditProfileDemoVC', 'JobsAppDoorDemoVC', 'MessageListDemoVC',
-        'JobsSwiftCommentDemoVC', 'GKPhotoBrowserByUIKitDemoVC', 'GKPhotoBrowserByTextureSwiftSupportDemoVC',
-        'JobsAvatarHistoryDemoVC',
+        'JobsSwiftCommentDemoVC', 'GKPhotoBrowserByUIKitDemoVC', 'JobsAvatarHistoryDemoVC',
     ],
     controls: [
-        'UITextFieldDemoVC', 'UITextViewDemoVC', 'KeyboardDemoVC', 'FSPopoverDemoVC', 'UIAlertDemoVC',
-        'SwiftEntryKitDemoVC', 'ToastDemoVC', 'JobsContextMenuDemoVC', 'SafetyPresentDemoVC',
-        'JobsSideDrawerDemoVC', 'FoldTableDemoVC', 'EmptyTableViewDemoVC', 'EmptyCollectionViewDemoVC',
-        'UITableViewCellCornerDemoVC', 'JobsSwiftRefresherDemoVC',
-        'JobsDouyinRefreshDemoVC', 'SkeletonViewDemoVC', 'JobsButtonCoverCellDemoListVC.tableView',
-        'JobsButtonCoverCellDemoListVC.collectionView', 'CoreTextLearningDemoVC', 'RichTextDemoVC',
-        'JobsTextDemoVC', 'JobsBulletTextDemoVC', 'UILabelScrollingDemoVC', 'JobsLabelBehaviorDemoVC',
-        'JobsInteractiveLabelDemoVC', 'JobsMarqueeDemoVC', 'JobsCardStackDemoVC', 'JobsWalletDemoVC',
-        'PicLoadDemoVC', 'BRPickerDemoVC', 'LunarDemoVC', 'JobsSwiftCalendarDemoVC', 'GestureUnlockDemoVC',
-        'SlideToUnlockDemoVC', 'JobsSwiftExcelDemoVC', 'TabBarDemoVC', 'JobsSwiftNumberStepperDemoVC',
-        'JobsButtonDemoVC', 'UIButtonDemoVC', 'UIButtonBackgroundColorDemoVC', 'JobsControlEventsDemoVC',
-        'AnimatedButtonNumberDemoVC', 'AnimationEffectLabelDemoVC',
+        'UITextFieldDemoVC', 'UITextViewDemoVC', 'FSPopoverDemoVC', 'UIAlertDemoVC',
+        'ToastDemoVC', 'JobsSideDrawerDemoVC', 'FoldTableDemoVC', 'EmptyTableViewDemoVC', 'EmptyCollectionViewDemoVC',
+        'JobsSwiftRefresherDemoVC',
+        'RichTextDemoVC',
+        'JobsMarqueeDemoVC', 'JobsCardStackDemoVC', 'PicLoadDemoVC', 'JobsSwiftCalendarDemoVC', 'GestureUnlockDemoVC',
+        'SlideToUnlockDemoVC', 'JobsSwiftExcelDemoVC', 'TabBarDemoVC', 'UIButtonDemoVC',
     ],
 };
 export const demoRoutes = Object.fromEntries(Object.entries(byKind).flatMap(([kind, ids]) => ids.map(id => [id, kind])));
 export function supportsDemo(id) {
     return Object.prototype.hasOwnProperty.call(demoRoutes, id);
 }
-export const partialDemoRoutes = [
-    'YTKNetworkDemoVC.CONNECT', 'YTKNetworkDemoVC.TRACE',
-];

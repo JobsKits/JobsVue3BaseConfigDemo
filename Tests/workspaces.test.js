@@ -1,41 +1,82 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { catalog, findCatalogEntry, searchCatalog, translateCatalogText } from '@jobs-vue/catalog';
-import { demoRoutes, partialDemoRoutes, supportsDemo } from '@jobs-vue/demos';
+import {
+  canonicalDemoID, catalog, findCatalogEntry, findCatalogReference, getWebDisposition,
+  legacyDemoRedirects, searchCatalog, searchCatalogGroups, swiftCatalog, translateCatalogText,
+} from '@jobs-vue/catalog';
+import { demoRoutes, supportsDemo } from '@jobs-vue/demos';
 import { matchLocale, restorePreferences } from '@jobs-vue/shell';
 
 const flatten = (items) => items.flatMap((item) => [item, ...flatten(item.children ?? [])]);
 const entries = flatten(catalog.flatMap((group) => group.children));
+const referenceEntries = flatten(swiftCatalog.flatMap((group) => group.children));
+const retiredDatabaseIDs = ['JobsCoreDataDemoVC', 'FMDBDemoVC', 'JobsRealmDemoVC', 'WCDBDemoVC', 'ObjectBoxDemoVC'];
 
-test('the UIKit catalog preserves groups, IDs and database order', () => {
-  assert.equal(catalog.length, 18);
-  assert.equal(catalog.flatMap((group) => group.children).length, 143);
-  assert.equal(entries.length, 168);
-  assert.equal(new Set(entries.map((entry) => entry.id)).size, 168);
+test('every runnable route has exactly one catalog leaf and every folder has entries', () => {
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length);
   assert.equal(catalog[0].id, 'micro-apps');
   assert.equal(catalog.at(-1).id, 'other');
-  assert.deepEqual(findCatalogEntry('database').children.map(({ id }) => id), [
-    'JobsCoreDataDemoVC', 'FMDBDemoVC', 'JobsRealmDemoVC', 'WCDBDemoVC', 'ObjectBoxDemoVC',
-  ]);
-});
-
-test('ported routes are available leaves and known browser omissions stay explicit', () => {
-  const leafIds = new Set(entries.filter((entry) => !entry.children).map(({ id }) => id));
-  assert.equal(Object.keys(demoRoutes).length, 118);
-  for (const id of Object.keys(demoRoutes)) assert.ok(leafIds.has(id), id);
-  assert.deepEqual(partialDemoRoutes, ['YTKNetworkDemoVC.CONNECT', 'YTKNetworkDemoVC.TRACE']);
+  assert.ok(catalog.every((group) => group.children.length > 0));
+  assert.ok(entries.every((entry) => !entry.children || entry.children.length > 0));
+  const leaves = entries.filter((entry) => !entry.children);
+  assert.deepEqual(leaves.map(({ id }) => id).sort(), Object.keys(demoRoutes).sort());
   assert.equal(demoRoutes.JobsCountdownDemoVC, 'timers');
-  assert.equal(demoRoutes.ObjectBoxDemoVC, 'storage');
-  assert.equal(supportsDemo('JobsARKitDemoVC'), false);
+  assert.equal(demoRoutes.JobsContactIndexDemoVC, 'contacts');
 });
 
-test('search ranks an exact controller ID and can use localized titles', () => {
+test('all Swift reference routes have a visible implementation, a compatible target, or an explicit boundary', () => {
+  assert.equal(referenceEntries.length, 169);
+  assert.equal(new Set(referenceEntries.map(({ id }) => id)).size, referenceEntries.length);
+  for (const { id } of referenceEntries) {
+    const disposition = getWebDisposition(id);
+    assert.equal(Boolean(findCatalogEntry(id)), disposition === 'available', id);
+    assert.ok(findCatalogReference(id), id);
+  }
+  for (const [id, target] of Object.entries(legacyDemoRedirects)) {
+    assert.ok(findCatalogReference(id), id);
+    assert.ok(findCatalogEntry(target), id);
+    assert.equal(canonicalDemoID(target), target, id);
+  }
+  assert.equal(getWebDisposition('JobsARKitDemoVC'), 'native');
+  assert.equal(getWebDisposition('JobsBluetoothDemoVC'), 'limited');
+  assert.equal(getWebDisposition('JobsRustOCRDemoVC'), 'unpublished');
+  assert.equal(getWebDisposition('YTKNetworkDemoVC.CONNECT'), 'forbidden');
+  assert.equal(getWebDisposition('YTKNetworkDemoVC.TRACE'), 'forbidden');
+  assert.equal(supportsDemo('YTKNetworkDemoVC.TRACE'), false);
+});
+
+test('the database runs IndexedDB and old database IDs are compatibility links only', () => {
+  assert.deepEqual(findCatalogEntry('database').children.map(({ id, title }) => [id, title]), [['IndexedDBDemo', 'IndexedDB']]);
+  assert.equal(demoRoutes.IndexedDBDemo, 'indexedDB');
+  for (const id of retiredDatabaseIDs) {
+    assert.equal(findCatalogEntry(id), undefined);
+    assert.equal(canonicalDemoID(id), 'IndexedDBDemo');
+    assert.deepEqual(searchCatalog(id, 'en'), []);
+  }
+  for (const query of ['Core Data', 'FMDB', 'Realm', 'WCDB', 'ObjectBox', '原生数据库', '第三方数据库']) {
+    assert.deepEqual(searchCatalogGroups(query, 'zh-Hans'), [], query);
+  }
+});
+
+test('search ranks an active exact ID and can use localized Web titles', () => {
   assert.equal(searchCatalog('  jobscountdowndemovc ', 'zh-Hans')[0].id, 'JobsCountdownDemoVC');
   const route = findCatalogEntry('JobsCountdownDemoVC');
   const label = translateCatalogText(route.title, 'en');
   assert.notEqual(label, route.title);
   assert.ok(searchCatalog(label, 'en').some(({ id }) => id === route.id));
   assert.deepEqual(searchCatalog(' ', 'en'), []);
+});
+
+test('grouped search preserves order, matches browser technologies and avoids archived entries', () => {
+  const database = findCatalogEntry('database');
+  const networking = findCatalogEntry('networking');
+  assert.deepEqual(searchCatalogGroups('数据库', 'zh-Hans')[0].children, database.children);
+  const results = searchCatalogGroups('requestAPI', 'en', [networking, database]);
+  assert.equal(results[0].id, networking.id);
+  assert.deepEqual(results[0].children.map(({ id }) => id), ['JobsNetworkingListDemoVC.requestAPI']);
+  assert.equal(searchCatalogGroups('Contacts A–Z', 'en')[0].children[0].id, 'JobsContactIndexDemoVC');
+  assert.deepEqual(searchCatalogGroups('ARKit', 'en'), []);
+  assert.deepEqual(searchCatalogGroups(' ', 'en'), []);
 });
 
 test('system language matching uses ordered locale preferences', () => {

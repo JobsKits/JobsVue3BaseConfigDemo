@@ -11,8 +11,7 @@ import { bt, newId } from './business.js';
 import AvatarCarousel from './AvatarCarousel.vue';
 const props = defineProps({ id: { type: String, required: true } });
 const images = [avatarOne, avatarTwo, avatarThree, avatarFour];
-const isMoments = computed(() => props.id === 'GKPhotoBrowserByUIKitDemoVC' || props.id === 'GKPhotoBrowserByTextureSwiftSupportDemoVC');
-const isTexture = computed(() => props.id === 'GKPhotoBrowserByTextureSwiftSupportDemoVC');
+const compactPosts = ref(false);
 function useFixtureList(create, pageSize) {
     const rows = ref([]);
     let highestId = 0;
@@ -286,9 +285,14 @@ function openDiscussion(post) {
     </template>
   </div>
 
-  <div v-else-if="isMoments" class="lab">
-    <div class="lab-row"><button class="secondary" @click="moments.refresh">{{ bt('刷新') }}</button></div>
-    <div v-for="post in posts" :key="post.id" class="lab-card social-stack post" :class="{ 'post-compact': isTexture }">
+  <div v-else-if="id === 'GKPhotoBrowserByUIKitDemoVC'" class="lab">
+    <div class="lab-row">
+      <button class="secondary" @click="moments.refresh">{{ bt('刷新') }}</button>
+      <button class="secondary" :aria-pressed="compactPosts" @click="compactPosts = !compactPosts">
+        {{ bt(compactPosts ? '间距：紧凑' : '间距：标准') }}
+      </button>
+    </div>
+    <div v-for="post in posts" :key="post.id" class="lab-card social-stack post" :class="{ 'post-compact': compactPosts }">
       <div class="post-header">
         <img :src="post.avatar" class="social-avatar" />
         <div class="post-heading"><span class="accent">{{ post.name }}</span><span class="lab-caption">{{ bt('动态 %d', post.id) }}</span></div>

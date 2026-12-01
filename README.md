@@ -1,6 +1,6 @@
 # JobsVue3BaseConfigDemo
 
-独立的 [Vue 3](https://vuejs.org/) 浏览器功能实验室。桌面用侧栏浏览目录，手机用页内分组展开。目录标题、控制器 ID 和功能对照来自 Jobs Swift UIKit Demo。
+独立的 [Vue 3](https://vuejs.org/) 浏览器功能实验室。桌面和手机沿用 Swift UIKit Demo 的导航方式，目录按 Vue 和浏览器实际运行的能力组织。左侧按钮打开抽屉，右侧菜单提供搜索、全部展开或收缩及设置，首页分组可独立展开。
 
 ## 一、本地运行
 
@@ -13,20 +13,22 @@ npm run dev
 
 安装自动执行 [postinstall](./Tools/Postinstall/postinstall.mjs)，核对五个私有 npm workspace 的版本、本地解析位置、入口和资源。工程可整体复制到其他目录独立安装和构建。
 
+在项目目录上右键选择「从终端运行项目」，或直接执行 `npm run dev`。开发服务就绪后，Vite 会自动在浏览器中打开本次实际监听的 URL。终端保留运行日志，按 `Ctrl+C` 停止服务。
+
 ## 二、工程结构
 
 | 位置 | 职责 |
 | --- | --- |
 | [应用入口](./src/main.js) | 装配 Vue、浏览器控件与界面 |
 | [应用界面](./src/App.vue) | 自适应目录、搜索、置顶、最近使用、设置和 URL 路由 |
-| [目录包](./JobsByVuePackages/Catalog/src/index.js) | Swift 控制器 ID、路由层级、目录翻译和检索 |
+| [目录包](./JobsByVuePackages/Catalog/src/index.js) | Web 目录、旧链接兼容、目录翻译和检索 |
 | [界面包](./JobsByVuePackages/Shell/src/preferences.js) | 浏览器偏好、主题、语言和系统变化 |
 | [Demo 包](./JobsByVuePackages/Demos/DemoScreen.vue) | 路由分发与按需加载 |
 | [媒体来源菜单](./JobsByVuePackages/MediaSourceSheet/README.md) | 头像轮播复用的相册与照相底部菜单 |
 | [进阶列表](./JobsByVuePackages/AdvancedList/README.md) | 可配置的消息列表／网格和编辑动作 |
 | [资产与路由报告](./项目相关报告/README.md) | 每个 Demo 的接入状态、浏览器差异和验证范围 |
 
-目录共 18 组、168 条。已迁入 116 条可操作示例、6 个子目录，另有 2 条 HTTP 方法示例受浏览器限制、44 条待移植。请以 [逐路由对照](<./项目相关报告/Vue 3 路由对照表.md>) 核对所需入口。
+当前有 14 组、83 个 Web Demo 和 2 个子目录。选「数据库 → IndexedDB」可操作浏览器对象仓库、名称索引和事务。旧数据库链接会转到这个页面，符合条件的旧样例数据首次打开时导入。系统、网络和模拟业务的适用边界见 [逐路由对照](<./项目相关报告/Vue 3 路由对照表.md>)。
 
 ## 三、编译回归
 

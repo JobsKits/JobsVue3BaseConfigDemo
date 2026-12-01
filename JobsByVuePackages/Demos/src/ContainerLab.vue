@@ -1,12 +1,12 @@
 <script setup>
 import { browser } from '@jobs-vue/shell/browser';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 const props = defineProps({ id: { type: String, required: true } });
 const appId = 'jobs.learning.microapp';
 const packageVersion = '1.0.0';
 const namespace = 'jobs-vue.container.';
-const originalDraft = '来自微应用的草稿';
-const bridgeProtocol = 'JobsUniMicroApp.v1';
+const bridgeProtocol = 'JobsVueMicroApp.v1';
+const sessionProtocol = 'JobsVueSession.v1';
 const output = ref('');
 const error = ref(false);
 function show(message, failed = false) {
@@ -21,44 +21,37 @@ function run(action) {
         show(reason instanceof Error ? reason.message : String(reason), true);
     }
 }
-let h5 = false;
-h5 = true;
 function readDraft(bucket) {
     const stored = browser.getStorageSync(namespace + bucket);
     return typeof stored === 'string' && stored !== '' ? stored : undefined;
 }
-const microDraft = ref(originalDraft);
 const frame = ref();
 const frameVersion = ref(0);
 const frameReady = ref(false);
-const frameURL = computed(() => {
-    const url = new URL('static/jobs-container/microapp.html', document.baseURI);
+function containerURL(fileName) {
+    const url = new URL(`static/jobs-container/${fileName}`, document.baseURI);
     url.searchParams.set('host', location.origin);
-    return url.href;
-    return '';
-});
+    return url;
+}
+const frameURL = containerURL('microapp.html').href;
 function bridge(action, payload) {
     switch (action) {
         case 'getHostInfo':
-            return 'getHostInfo 成功\nJobs Vue 3 Web\n' + appId + ' · v' + packageVersion;
+            return '网页信息\nJobs Vue 3 Web\n' + appId + ' · v' + packageVersion;
         case 'saveDraft':
             if (typeof payload !== 'string' || payload.length > 1024 || !payload.trim()) {
                 throw new Error('已拒绝草稿：请输入 1–1024 个字符。');
             }
             browser.setStorageSync(namespace + 'microapp.draft', payload);
-            return 'saveDraft 成功\n' + payload;
+            return '已写入主页面的 localStorage\n' + payload;
         default:
-            throw new Error('已拒绝 Bridge：能力未列入白名单。');
+            throw new Error('已拒绝消息：操作未列入白名单。');
     }
 }
 function sendBridgeAction(action, payload) {
-    const target = frame.value?.contentWindow;
-    if (target) {
-        target.postMessage({ protocol: bridgeProtocol, kind: 'invoke', action, payload }, '*');
-        return;
-    }
-    if (!h5)
-        run(() => bridge(action, payload));
+    if (!frameReady.value) return;
+    // The sandbox gives this frame an opaque origin. Only sample commands go to its WindowProxy.
+    frame.value?.contentWindow?.postMessage({ protocol: bridgeProtocol, kind: 'invoke', action, payload }, '*');
 }
 function receiveBridgeMessage(event) {
     const target = frame.value?.contentWindow;
@@ -67,6 +60,10 @@ function receiveBridgeMessage(event) {
     const request = event.data;
     if (!request || typeof request !== 'object' || !('protocol' in request) || request.protocol !== bridgeProtocol)
         return;
+    if (request.kind === 'ready') {
+        frameReady.value = true;
+        return;
+    }
     if (!('kind' in request) || request.kind !== 'request' || !('action' in request))
         return;
     run(() => bridge(request.action, 'payload' in request ? request.payload : undefined));
@@ -75,8 +72,7 @@ function receiveBridgeMessage(event) {
 function reloadMicroApp() {
     frameReady.value = false;
     frameVersion.value += 1;
-    microDraft.value = originalDraft;
-    show('已重新加载内置业务包。');
+    show('已重新加载 iframe。');
 }
 const accounts = ['A', 'B'];
 const account = ref('A');
@@ -85,11 +81,9 @@ const webDrafts = ref({});
 const nameForAccount = (value) => namespace + 'account.' + value;
 const sessionFrames = {};
 function sessionURL(value) {
-    const url = new URL('static/jobs-container/session.html', document.baseURI);
-    url.searchParams.set('host', location.origin);
+    const url = containerURL('session.html');
     url.searchParams.set('account', value);
     return url.href;
-    return '';
 }
 function registerSessionFrame(value, element) {
     if (element instanceof HTMLIFrameElement)
@@ -99,7 +93,7 @@ function registerSessionFrame(value, element) {
 }
 function updateSessionFrame(value) {
     sessionFrames[value]?.contentWindow?.postMessage({
-        protocol: 'JobsUniSession.v1',
+        protocol: sessionProtocol,
         account: value,
         count: webDrafts.value[value],
     }, '*');
@@ -139,14 +133,14 @@ function resetAccount() {
 const signedIn = ref(false);
 function toggleLogin() {
     signedIn.value = !signedIn.value;
-    show(signedIn.value ? '教学账号 learning-user 已登录。' : '已退出教学账号。');
+    show(signedIn.value ? '已开启本页演示会话。' : '已结束本页演示会话。');
 }
 function describePackage() {
-    show('appId ' + appId + '\n版本 ' + packageVersion + '\n入口 microapp.html\n应用内置包');
+    show('应用 ID ' + appId + '\n版本 ' + packageVersion + '\n入口 microapp.html\n随本网站分发');
 }
 function openPackage(requestedId) {
     if (!signedIn.value || requestedId !== appId) {
-        show(!signedIn.value ? '已拒绝打开：请先登录教学账号。' : '已拒绝打开：appId 未注册。', true);
+        show(!signedIn.value ? '已拒绝打开：请先开启演示会话。' : '已拒绝打开：应用 ID 未注册。', true);
         return;
     }
     window.location.hash = 'demo/JobsMicroApplicationDemoVC';
@@ -205,8 +199,10 @@ async function pwaAction(action) {
     }
     pwaBusy.value = true;
     const worker = new URL('static/jobs-container/offline/worker.js', document.baseURI);
+    worker.searchParams.set('v', '2');
     const scope = new URL('./', worker).href;
-    const cacheName = 'jobs-uni-container-offline-v1:' + scope;
+    const cacheName = 'jobs-vue-container-offline-v2:' + scope;
+    const oldCacheName = 'jobs-uni-container-offline-v1:' + scope;
     const offline = new URL('index.html', scope).href;
     const note = new URL('note.txt', scope).href;
     try {
@@ -218,13 +214,13 @@ async function pwaAction(action) {
                 throw new Error('无法注销离线示例工作线程。');
             pwaPage.value = '';
             pwaReady.value = false;
-            await caches.delete(cacheName);
+            await Promise.all([caches.delete(cacheName), caches.delete(oldCacheName)]);
             show('已注销示例工作线程并清空其缓存。');
             return;
         }
         if (action === 'register') {
             registration = await navigator.serviceWorker.register(worker.href, { scope });
-            await waitForWorker(registration);
+            await waitForWorker(registration, worker.href);
         }
         const [page, resource] = await Promise.all([
             caches.match(offline, { cacheName }),
@@ -246,9 +242,9 @@ async function pwaAction(action) {
         pwaBusy.value = false;
     }
 }
-async function waitForWorker(registration) {
+async function waitForWorker(registration, scriptURL) {
     for (let attempt = 0; attempt < 60; attempt += 1) {
-        if (registration.active?.state === 'activated')
+        if (registration.active?.state === 'activated' && registration.active.scriptURL === scriptURL)
             return;
         await new Promise(resolve => setTimeout(resolve, 150));
     }
@@ -273,25 +269,20 @@ onUnmounted(() => {
 <template>
   <div class="lab">
     <template v-if="id === 'JobsMicroApplicationDemoVC'">
-      <span class="lab-caption">{{ h5 ? '内置网页只可调用宿主信息和草稿保存两项能力。' : '此端通过本地界面运行相同的白名单处理和持久化，不启动内嵌网页。' }}</span>
+      <span class="lab-caption">主页面与沙盒 iframe 使用 window.postMessage 双向传输。iframe 只可请求读取主页面信息或保存草稿。</span>
       <div class="lab-row">
-        <button :disabled="h5 && !frameReady" @click="sendBridgeAction('getHostInfo')">读取宿主信息</button>
-        <button :disabled="h5 && !frameReady" @click="sendBridgeAction('unregistered')">调用未注册能力</button>
-        <button :disabled="h5 && !frameReady" @click="sendBridgeAction('saveDraft', 42)">提交错误草稿参数</button>
-        <button class="secondary" @click="reloadMicroApp">重新加载业务包</button>
+        <button :disabled="!frameReady" @click="sendBridgeAction('getHostInfo')">读取主页面信息</button>
+        <button :disabled="!frameReady" @click="sendBridgeAction('unregistered')">发送未注册操作</button>
+        <button :disabled="!frameReady" @click="sendBridgeAction('saveDraft', 42)">发送无效草稿</button>
+        <button class="secondary" @click="reloadMicroApp">重新加载 iframe</button>
         <button class="secondary" @click="run(() => readDraft('microapp.draft') ?? '没有已保存的草稿。')">读取已保存草稿</button>
       </div>
       <iframe :key="frameVersion" ref="frame" :src="frameURL" class="container-frame"
-        title="教学微应用" sandbox="allow-scripts" @load="frameReady = true" />
-      <div v-if="!h5" class="lab-card container-fields">
-        <span class="lab-headline">教学微应用</span>
-        <input v-model="microDraft" maxlength="1024" aria-label="微应用草稿" />
-        <button @click="sendBridgeAction('saveDraft', microDraft)">保存草稿</button>
-      </div>
+        title="教学 iframe" sandbox="allow-scripts" />
     </template>
 
     <template v-else-if="id === 'JobsMultiSessionDemoVC'">
-      <span class="lab-caption">本地计数按账户保存。当前页的临时草稿在离开页面时结束。</span>
+      <span class="lab-caption">演示账户 A 和 B 使用独立的 localStorage 键。iframe 中的当前页草稿在离开后清除。</span>
       <div class="lab-row">
         <button :class="{ secondary: account !== 'A' }" @click="selectAccount('A')">切换到账户 A</button>
         <button :class="{ secondary: account !== 'B' }" @click="selectAccount('B')">切换到账户 B</button>
@@ -312,21 +303,20 @@ onUnmounted(() => {
     </template>
 
     <template v-else-if="id === 'JobsMPaaSDemoVC'">
-      <span class="lab-caption">本地教学适配器提供账号、应用注册目录及内置包路由。</span>
+      <span class="lab-caption">JavaScript 注册表按应用 ID 找到站内入口。演示会话的状态只保存在当前页面。</span>
       <div class="lab-card">
-        <span class="lab-headline">{{ signedIn ? 'learning-user' : '未登录' }}</span>
-        <span class="lab-caption">教学会话 · 本地应用注册目录</span>
+        <span class="lab-headline">{{ signedIn ? '演示会话已开启' : '演示会话未开启' }}</span>
       </div>
       <div class="lab-row">
-        <button @click="toggleLogin">{{ signedIn ? '退出教学账号' : '登录教学账号' }}</button>
-        <button class="secondary" @click="describePackage">读取注册目录与本地包</button>
+        <button @click="toggleLogin">{{ signedIn ? '结束演示会话' : '开启演示会话' }}</button>
+        <button class="secondary" @click="describePackage">读取注册信息</button>
         <button @click="openPackage(appId)">打开已注册微应用</button>
         <button class="secondary" @click="openPackage('unregistered.app')">打开未注册应用</button>
       </div>
     </template>
 
     <template v-else-if="id === 'JobsSandboxDemoVC'">
-      <span class="lab-caption">两个模块拥有各自的本地存储命名空间。相对文件名用于定位模块内的草稿。</span>
+      <span class="lab-caption">两个模块使用各自的 localStorage 键前缀。输入路径用于生成草稿的存储键。</span>
       <div class="lab-card container-fields">
         <span class="lab-headline">{{ moduleId }}</span>
         <input v-model="path" maxlength="128" aria-label="当前模块内的相对文件名" placeholder="draft.txt"
@@ -353,10 +343,6 @@ onUnmounted(() => {
         <button class="danger" :disabled="pwaBusy" @click="pwaAction('reset')">清空此示例缓存</button>
       </div>
       <iframe v-if="pwaPage" :key="pwaVersion" :src="pwaPage" class="container-frame" title="PWA 离线页" />
-      <template v-if="!h5">
-        <span class="lab-caption">Service Worker 和 Cache Storage 由浏览器提供。此端可直接读取应用内置内容。</span>
-        <button @click="show('已读取内置文本\nJobs Vue 3 容器离线示例')">读取内置文本</button>
-      </template>
     </template>
 
     <div v-if="output" class="lab-card" aria-live="polite">

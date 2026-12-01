@@ -1,29 +1,72 @@
 import localizations from './catalog-localizations.json' with { type: 'json' };
-import { catalog } from './catalog.js';
-export { catalog };
+import { catalog as swiftCatalog } from './catalog.js';
+import { getWebDisposition } from './web-availability.js';
+import { webEntryDetails, webGroupTitles, webTitleTranslations } from './web-labels.js';
+export { canonicalDemoID, getWebDisposition, legacyDemoRedirects } from './web-availability.js';
+export { swiftCatalog };
+
+function projectEntries(items) {
+    return items.flatMap((entry) => {
+        if (getWebDisposition(entry.id) !== 'available') return [];
+        const { title, summary } = webEntryDetails[entry.id] ?? {};
+        const children = entry.children && projectEntries(entry.children);
+        if (children && !children.length) return [];
+        return [{
+            id: entry.id,
+            title: title ?? entry.title,
+            subtitle: summary,
+            icon: entry.icon,
+            ...(children ? { children } : {}),
+        }];
+    });
+}
+
+export const catalog = swiftCatalog.flatMap((group) => {
+    const children = group.id === 'database'
+        ? [{ id: 'IndexedDBDemo', title: 'IndexedDB', icon: 'cylinder.fill', subtitle: webEntryDetails.IndexedDBDemo?.summary }]
+        : projectEntries(group.children);
+    return children.length ? [{ id: group.id, title: webGroupTitles[group.id] ?? group.title, children }] : [];
+});
+
 const byID = new Map();
-function index(items) {
+const referenceByID = new Map();
+function index(items, destination) {
     for (const item of items) {
-        byID.set(item.id, item);
-        if (item.children)
-            index(item.children);
+        destination.set(item.id, item);
+        if (item.children) index(item.children, destination);
     }
 }
-index(catalog);
+index(catalog, byID);
+index(swiftCatalog, referenceByID);
 export function findCatalogEntry(id) {
     return byID.get(id);
 }
-const textByLanguage = localizations;
+export function findCatalogReference(id) {
+    return referenceByID.get(id);
+}
+
 export function translateCatalogText(text, languageTag) {
     const parts = languageTag.toLowerCase().split(/[-_]/);
     const base = parts[0] ?? '';
     const traditional = parts.some(part => part === 'hant' || part === 'tw' || part === 'hk' || part === 'mo');
     const language = base === 'zh' ? (traditional ? 'zh-Hant' : 'zh-Hans') : base;
-    const translations = textByLanguage[language] ?? {};
+    const webTranslations = webTitleTranslations[language];
+    if (webTranslations && Object.hasOwn(webTranslations, text)) return webTranslations[text];
+    const translations = localizations[language] ?? {};
     return Object.prototype.hasOwnProperty.call(translations, text) ? translations[text] ?? text : text;
 }
 
 const entries = [...byID.values()].filter((entry) => !catalog.includes(entry));
+
+function matchesText(text, needle, locale) {
+    return text.toLowerCase().includes(needle)
+        || translateCatalogText(text, locale).toLowerCase().includes(needle);
+}
+
+function matchesEntry(entry, needle, locale) {
+    return [entry.id, entry.title, entry.subtitle]
+        .some((text) => text && matchesText(text, needle, locale));
+}
 
 export function searchCatalog(query, locale) {
     const needle = query.trim().toLowerCase();
@@ -35,9 +78,26 @@ export function searchCatalog(query, locale) {
             exact.push(entry);
             continue;
         }
-        const fields = [entry.id, entry.title, entry.subtitle, entry.swiftType].filter(Boolean);
-        const localized = fields.map((text) => translateCatalogText(text, locale));
-        if ([...fields, ...localized].some((text) => text.toLowerCase().includes(needle))) matches.push(entry);
+        if (matchesEntry(entry, needle, locale)) matches.push(entry);
     }
     return [...exact, ...matches];
+}
+
+function matchingChildren(items, needle, locale) {
+    return items.flatMap((entry) => matchesEntry(entry, needle, locale)
+        ? [entry]
+        : matchingChildren(entry.children ?? [], needle, locale));
+}
+
+export function searchCatalogGroups(query, locale, groups = catalog) {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return [];
+    const results = [];
+    for (const group of groups) {
+        const children = matchesText(group.title, needle, locale)
+            ? group.children
+            : matchingChildren(group.children, needle, locale);
+        if (children.length > 0) results.push({ ...group, children });
+    }
+    return results;
 }

@@ -3,17 +3,16 @@ import { browser } from '@jobs-vue/shell/browser';
 import { computed, onUnmounted, ref, watch } from 'vue';
 const props = defineProps({ id: { type: String, required: true } });
 const echo = 'https://httpbin.org';
-const lanEndpoint = 'ws://192.168.1.15:8765';
 const publicActions = [
-    { id: 'requestAPI', name: '请求接口', method: 'GET', path: '/get', prior: '/uuid' },
-    { id: 'uploadFile', name: '上传文件', method: 'UPLOAD', path: '/post' },
-    { id: 'concurrentRequests', name: '同步并发请求', method: 'GET', path: '/uuid', count: 3 },
-    { id: 'downloadToLocal', name: '下载文件到本地', method: 'DOWNLOAD', path: '/bytes/1048576' },
-    { id: 'generalRequest', name: '一般数据请求', method: 'GET', path: '/delay/3' },
+    { id: 'requestAPI', name: '串行 Fetch 请求', method: 'GET', path: '/get', prior: '/uuid' },
+    { id: 'uploadFile', name: 'FormData 上传图片', method: 'UPLOAD', path: '/post' },
+    { id: 'concurrentRequests', name: '并发 Fetch 请求', method: 'GET', path: '/uuid', count: 3 },
+    { id: 'downloadToLocal', name: '下载并保存文件', method: 'DOWNLOAD', path: '/bytes/1048576' },
+    { id: 'generalRequest', name: '延迟响应与取消', method: 'GET', path: '/delay/3' },
 ];
-const methodNames = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS', 'CONNECT', 'TRACE'];
+const methodNames = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS'];
 const methodActions = methodNames.map(method => ({
-    id: method, name: method, method, path: '/anything/jobs-ytk-demo/' + method.toLowerCase(),
+    id: method, name: method, method, path: '/anything/jobs-fetch-demo/' + method.toLowerCase(),
 }));
 const fixtureActions = [
     { id: 'GET', name: 'GET', method: 'GET', path: '/api/get/dashboard', fixture: true },
@@ -24,26 +23,17 @@ const fixtureActions = [
     { id: 'UPLOAD', name: '上传模拟', method: 'UPLOAD', path: '/api/upload/file', fixture: true },
     { id: 'DOWNLOAD', name: '下载模拟', method: 'DOWNLOAD', path: '/api/download/file', fixture: true },
 ];
-const transportActions = [
-    { id: 'zen', name: '获取 /zen', method: 'GET', path: '/zen', origin: 'https://api.github.com' },
-    { id: 'users', name: '读取 /users/apple', method: 'GET', path: '/users/apple', origin: 'https://api.github.com' },
-    { id: 'post', name: 'JSON 回显', method: 'POST', path: '/post' },
-    { id: 'upload', name: '上传图片', method: 'UPLOAD', path: '/post' },
-    { id: 'png', name: '下载图片', method: 'DOWNLOAD', path: '/image/png' },
-    { id: 'sample', name: '本地 Stub', method: 'GET', path: '/users/apple', fixture: true },
-];
 const actions = computed(() => {
     if (props.id === 'JobsWebSocketDemoVC')
         return [];
     const [route, feature] = props.id.split('.');
-    const items = route === 'JobsNetworkingDemoVC' ? fixtureActions
-        : route === 'YTKNetworkDemoVC' ? methodActions
-            : route === 'AFDemoVC' || route === 'MoyaDemoVC' ? transportActions : publicActions;
+    const items = route === 'JobsNetworkingDemoVC' ? fixtureActions : route === 'YTKNetworkDemoVC' ? methodActions : publicActions;
     return feature ? items.filter(item => item.id === feature) : items;
 });
 const selected = ref('');
 const current = computed(() => actions.value.find(item => item.id === selected.value) ?? actions.value[0]);
 const payload = ref('{"name":"Jobs","client":"vue3-web"}');
+const requestBase = ref(echo);
 const testFile = ref('');
 const downloaded = ref('');
 const error = ref('');
@@ -59,7 +49,7 @@ function readableError(reason) {
         return String(reason.errMsg);
     return String(reason);
 }
-function pending(run, start) {
+function pending(run, start, release) {
     return new Promise((resolve, reject) => {
         let task;
         function clear() { run.cancel.delete(cancel); }
@@ -70,7 +60,10 @@ function pending(run, start) {
         }
         run.cancel.add(cancel);
         try {
-            task = start(value => { clear(); resolve(value); }, reason => { clear(); reject(reason); });
+            task = start(value => {
+                if (run.cancel.delete(cancel)) resolve(value);
+                else release?.(value);
+            }, reason => { clear(); reject(reason); });
         }
         catch (reason) {
             clear();
@@ -112,9 +105,6 @@ function fixture(action, fail) {
     if (requiresBody(action.method)) {
         data = { saved: JSON.parse(text), updated: true };
     }
-    else if (action.id === 'sample') {
-        data = { login: 'apple', id: 1 };
-    }
     else if (action.method === 'DELETE') {
         data = { orderID: 'ORD-DEMO-001', deleted: true };
     }
@@ -131,19 +121,27 @@ function fixture(action, fail) {
     return '本地模拟 · HTTP ' + status + '\n' + preview({ method: action.method, path: action.path, data });
 }
 function endpoint(action) {
-    return (action.origin ?? echo) + action.path;
+    return cleanBase.value ? cleanBase.value + action.path : '';
 }
-const methodNotice = computed(() => {
-    if (!current.value || current.value.fixture)
-        return '';
-    const method = current.value.method;
-    if (method === 'CONNECT' || method === 'TRACE')
-        return method + ' 受浏览器的 Fetch 请求限制。';
+const cleanBase = computed(() => {
+    try {
+        const target = new URL(requestBase.value.trim());
+        if (['http:', 'https:'].includes(target.protocol) && !target.username && !target.password && !target.search && !target.hash)
+            return target.href.replace(/\/+$/, '');
+    }
+    catch { /* The form reports an invalid base URL. */ }
+    return undefined;
+});
+const addressNotice = computed(() => {
+    if (!current.value?.fixture && !cleanBase.value) return '请输入不含用户名、密码、查询或片段的 HTTP / HTTPS 服务基址。';
     return '';
 });
+function releaseDownload(response) {
+    if (response.tempFilePath) URL.revokeObjectURL(response.tempFilePath);
+}
 async function execute(simulateError = false) {
     const action = current.value;
-    if (!action || activeRun || methodNotice.value)
+    if (!action || activeRun || (!action.fixture && !cleanBase.value))
         return;
     error.value = '';
     downloaded.value = '';
@@ -158,7 +156,7 @@ async function execute(simulateError = false) {
         return;
     }
     if (action.method === 'UPLOAD' && !testFile.value) {
-        error.value = '请先选择用于公开回显的测试图片。';
+        error.value = '请先选择测试图片。';
         return;
     }
     const run = { cancel: new Set() };
@@ -177,9 +175,11 @@ async function execute(simulateError = false) {
         else if (action.method === 'DOWNLOAD') {
             const response = await pending(run, (success, fail) => browser.downloadFile({
                 url, timeout: 10_000, success, fail,
-            }));
-            if (activeRun !== run)
+            }), releaseDownload);
+            if (activeRun !== run) {
+                releaseDownload(response);
                 return;
+            }
             result.value = 'GET ' + url + '\nHTTP ' + response.statusCode;
             if (response.statusCode >= 200 && response.statusCode < 300 && response.tempFilePath) {
                 downloaded.value = response.tempFilePath;
@@ -195,7 +195,7 @@ async function execute(simulateError = false) {
         else {
             let previous = '';
             if (action.prior) {
-                const first = await request(run, echo + action.prior, 'GET');
+                const first = await request(run, cleanBase.value + action.prior, 'GET');
                 if (activeRun !== run)
                     return;
                 previous = 'GET ' + action.prior + ' · HTTP ' + first.statusCode + '\n' + preview(first.data) + '\n\n';
@@ -222,9 +222,12 @@ function chooseTestImage() {
     browser.chooseImage({
         count: 1, sizeType: ['compressed'], sourceType: ['album'],
         success(response) {
-            if (disposed)
+            const selectedFile = Array.isArray(response.tempFilePaths) ? response.tempFilePaths[0] ?? '' : response.tempFilePaths;
+            if (disposed) {
+                if (selectedFile) URL.revokeObjectURL(selectedFile);
                 return;
-            testFile.value = Array.isArray(response.tempFilePaths) ? response.tempFilePaths[0] ?? '' : response.tempFilePaths;
+            }
+            testFile.value = selectedFile;
             error.value = '';
         },
         fail(reason) { if (!disposed && !/cancel/i.test(readableError(reason)))
@@ -237,7 +240,7 @@ function saveDownload() {
         return;
     const link = document.createElement('a');
     link.href = filePath;
-    link.download = current.value?.path.endsWith('.png') ? 'demo.png' : 'jobs-web-demo.bin';
+    link.download = 'jobs-web-demo.bin';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -249,14 +252,16 @@ const lines = ref([]);
 let serial = 0;
 let socket;
 let socketTimer;
-const effectiveEndpoint = computed(() => address.value.trim() || lanEndpoint);
+const effectiveEndpoint = computed(() => address.value.trim());
 const socketNotice = computed(() => {
-    if (secureTransportRequired && !effectiveEndpoint.value.startsWith('wss://')) {
-        return 'HTTPS 页面须使用受信任的 wss:// 地址。';
+    try {
+        const target = new URL(effectiveEndpoint.value);
+        if (['ws:', 'wss:'].includes(target.protocol) && !target.hash && !target.username && !target.password) {
+            return secureTransportRequired && target.protocol !== 'wss:' ? '当前 HTTPS 页面需要 wss:// 地址。' : '';
+        }
     }
-    if (!/^wss?:\/\/[^\s/?#@]+(?:\/[^\s#]*)?$/i.test(effectiveEndpoint.value))
-        return '请输入有效的 ws:// 或 wss:// 地址。';
-    return '';
+    catch { /* Waiting for a valid WebSocket URL. */ }
+    return secureTransportRequired ? '请输入可连接的 wss:// 地址。' : '请输入有效的 ws:// 或 wss:// 地址。';
 });
 function log(value) {
     serial += 1;
@@ -312,7 +317,8 @@ function connectSocket() {
         task.onMessage(entry => {
             if (socket !== task)
                 return;
-            log(typeof entry.data === 'string' ? '收到：' + entry.data : '收到 ' + entry.data.byteLength + ' 字节二进制数据');
+            if (typeof entry.data === 'string') log('收到：' + entry.data);
+            else log('收到 ' + (entry.data instanceof Blob ? entry.data.size : entry.data.byteLength) + ' 字节二进制数据');
         });
         task.onError(reason => {
             if (socket !== task)
@@ -358,10 +364,18 @@ watch(() => props.id, () => {
     error.value = '';
     result.value = '';
 });
+watch(testFile, (_, previous) => {
+    if (previous) URL.revokeObjectURL(previous);
+});
+watch(downloaded, (_, previous) => {
+    if (previous) URL.revokeObjectURL(previous);
+});
 onUnmounted(() => {
     disposed = true;
     stopRun(false);
     closeSocket();
+    if (testFile.value) URL.revokeObjectURL(testFile.value);
+    if (downloaded.value) URL.revokeObjectURL(downloaded.value);
 });
 </script>
 
@@ -369,12 +383,13 @@ onUnmounted(() => {
   <div class="lab">
     <template v-if="id === 'JobsWebSocketDemoVC'">
       <div class="lab-card field-stack">
-        <span class="lab-caption">默认局域网地址</span>
-        <span class="lab-output" selectable>{{ lanEndpoint }}</span>
-        <span class="lab-caption">自定义 WebSocket 地址</span>
-        <input v-model="address" :disabled="socketState === '连接中' || socketState === '已连接'" placeholder="wss://example.com/socket" />
-        <span class="lab-caption">发送内容</span>
-        <input v-model="draft" :maxlength="2000" confirm-type="send" @keydown.enter.prevent="sendSocket" />
+        <label class="field-stack"><span class="lab-caption">WebSocket 地址</span>
+          <input v-model="address" :disabled="socketState === '连接中' || socketState === '已连接'" :placeholder="secureTransportRequired ? 'wss://example.com/socket' : 'ws://localhost:8765/'" autocomplete="off" />
+        </label>
+        <span class="lab-caption">请输入正在运行且接受当前网页来源的 WebSocket 服务地址。</span>
+        <label class="field-stack"><span class="lab-caption">发送内容</span>
+          <input v-model="draft" :maxlength="2000" enterkeyhint="send" @keydown.enter.prevent="sendSocket" />
+        </label>
       </div>
       <span v-if="socketNotice" class="lab-caption lab-error">{{ socketNotice }}</span>
       <div class="lab-row">
@@ -385,7 +400,7 @@ onUnmounted(() => {
       <div class="lab-card">
         <span class="lab-headline">状态 · {{ socketState }}</span>
         <span v-if="!lines.length" class="lab-caption">尚无消息</span>
-        <span v-for="line in lines" :key="line.id" class="lab-output log-line" selectable>{{ line.value }}</span>
+        <span v-for="line in lines" :key="line.id" class="lab-output log-line">{{ line.value }}</span>
       </div>
     </template>
 
@@ -396,32 +411,35 @@ onUnmounted(() => {
       </div>
       <div class="lab-card field-stack">
         <span class="lab-headline">{{ current.name }}</span>
-        <span class="lab-caption">{{ current.fixture ? '本地模拟' : '真实请求' }} · {{ current.method }}</span>
-        <span class="lab-output" selectable>{{ current.fixture ? current.path : endpoint(current) }}</span>
+        <span class="lab-caption">{{ current.fixture ? '本地模拟' : 'Fetch' }} · {{ current.method === 'UPLOAD' ? 'POST' : current.method === 'DOWNLOAD' ? 'GET' : current.method }}</span>
+        <label v-if="!current.fixture" class="field-stack"><span class="lab-caption">回显服务基址</span>
+          <input v-model="requestBase" :disabled="busy" type="url" inputmode="url" autocomplete="off" />
+        </label>
+        <span class="lab-output">{{ current.fixture ? current.path : endpoint(current) }}</span>
         <template v-if="requiresBody(current.method) || (current.fixture && current.method === 'UPLOAD')">
           <span class="lab-caption">请求内容</span>
-          <textarea v-model="payload" :maxlength="16000" :disabled="busy" auto-height />
+          <textarea v-model="payload" :maxlength="16000" :disabled="busy" aria-label="请求内容" />
         </template>
         <template v-if="!current.fixture && current.method === 'UPLOAD'">
-          <span class="lab-caption">所选图片将发送到公开回显服务，请使用测试素材。</span>
+          <span class="lab-caption">所选图片会发送到上面的回显服务，请使用测试素材。</span>
           <button class="secondary" :disabled="busy" @click="chooseTestImage">{{ testFile ? '重新选择测试图片' : '选择测试图片' }}</button>
           <span v-if="testFile" class="lab-caption">已选择测试图片</span>
         </template>
       </div>
-      <span v-if="methodNotice" class="lab-caption lab-error">{{ methodNotice }}</span>
+      <span v-if="addressNotice" class="lab-caption lab-error">{{ addressNotice }}</span>
       <div class="lab-row">
-        <button :disabled="busy || !!methodNotice" @click="execute()">{{ busy ? '执行中…' : current.fixture ? '执行本地模拟' : '开始请求' }}</button>
+        <button :disabled="busy || (!current.fixture && !cleanBase)" @click="execute()">{{ busy ? '执行中…' : current.fixture ? '执行本地模拟' : '开始请求' }}</button>
         <button v-if="busy" class="danger" @click="stopRun()">取消请求</button>
         <button v-else-if="current.fixture" class="secondary" @click="execute(true)">模拟失败</button>
         <button v-if="downloaded" class="secondary" @click="saveDownload">保存下载文件</button>
       </div>
       <div class="lab-card">
         <span class="lab-headline">结果</span>
-        <span v-if="error" class="lab-output lab-error" selectable>{{ error }}</span>
-        <span v-else-if="result" class="lab-output" selectable>{{ result }}</span>
+        <span v-if="error" class="lab-output lab-error">{{ error }}</span>
+        <span v-else-if="result" class="lab-output">{{ result }}</span>
         <span v-else class="lab-caption">{{ busy ? '等待响应…' : '尚未执行请求' }}</span>
       </div>
-      <span v-if="!current.fixture" class="lab-caption">浏览器请求遵循跨域规则。连接失败时会显示实际错误。</span>
+      <span v-if="!current.fixture" class="lab-caption">跨域服务须允许当前网页来源。HTTPS 页面应填写 HTTPS 服务地址。自定义服务需提供页面所示路径。</span>
     </template>
   </div>
 </template>

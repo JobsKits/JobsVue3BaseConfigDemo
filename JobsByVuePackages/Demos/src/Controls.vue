@@ -15,12 +15,10 @@ const refreshing = ref(false);
 const rows = ref([]);
 const options = ['选项一', '选项二', '选项三'];
 const images = ['https://picsum.photos/id/1039/600/380', 'https://picsum.photos/id/1063/600/380', 'https://picsum.photos/id/1043/600/380'];
-const forms = ['UITextFieldDemoVC', 'UITextViewDemoVC', 'KeyboardDemoVC'];
-const overlays = ['FSPopoverDemoVC', 'UIAlertDemoVC', 'SwiftEntryKitDemoVC', 'ToastDemoVC', 'JobsContextMenuDemoVC', 'SafetyPresentDemoVC', 'JobsSideDrawerDemoVC'];
-const listIDs = ['FoldTableDemoVC', 'EmptyTableViewDemoVC', 'EmptyCollectionViewDemoVC', 'UITableViewCellCornerDemoVC', 'JobsDouyinRefreshDemoVC', 'SkeletonViewDemoVC', 'JobsButtonCoverCellDemoListVC.tableView', 'JobsButtonCoverCellDemoListVC.collectionView'];
-const richIDs = ['CoreTextLearningDemoVC', 'RichTextDemoVC', 'JobsTextDemoVC', 'JobsBulletTextDemoVC', 'UILabelScrollingDemoVC', 'JobsLabelBehaviorDemoVC', 'JobsInteractiveLabelDemoVC'];
-const carouselIDs = ['JobsMarqueeDemoVC', 'JobsCardStackDemoVC', 'JobsWalletDemoVC', 'PicLoadDemoVC'];
-const dateIDs = ['BRPickerDemoVC', 'LunarDemoVC', 'JobsSwiftCalendarDemoVC'];
+const forms = ['UITextFieldDemoVC', 'UITextViewDemoVC'];
+const overlays = ['FSPopoverDemoVC', 'UIAlertDemoVC', 'ToastDemoVC', 'JobsSideDrawerDemoVC'];
+const listIDs = ['FoldTableDemoVC', 'EmptyTableViewDemoVC', 'EmptyCollectionViewDemoVC'];
+const carouselIDs = ['JobsMarqueeDemoVC', 'JobsCardStackDemoVC', 'PicLoadDemoVC'];
 const mode = computed(() => {
     if (forms.includes(props.id))
         return 'field';
@@ -28,11 +26,11 @@ const mode = computed(() => {
         return 'overlay';
     if (listIDs.includes(props.id))
         return 'list';
-    if (richIDs.includes(props.id))
+    if (props.id === 'RichTextDemoVC')
         return 'text';
     if (carouselIDs.includes(props.id))
         return 'carousel';
-    if (dateIDs.includes(props.id))
+    if (props.id === 'JobsSwiftCalendarDemoVC')
         return 'date';
     if (props.id === 'GestureUnlockDemoVC' || props.id === 'SlideToUnlockDemoVC')
         return 'gesture';
@@ -43,23 +41,31 @@ const mode = computed(() => {
     return 'button';
 });
 const retainedRows = computed(() => props.id === 'FoldTableDemoVC' && !menu.value ? rows.value.slice(0, 1) : rows.value);
-const gridRows = computed(() => props.id.includes('Collection') || props.id.endsWith('.collectionView'));
-const imageError = ref(false);
+const gridRows = computed(() => props.id === 'EmptyCollectionViewDemoVC');
+const failedImages = ref(new Set());
+const dropdownTrigger = ref();
 const today = new Date();
-const pickedDate = ref(today.toISOString().slice(0, 10));
+const pickedDate = ref([today.getFullYear(), today.getMonth() + 1, today.getDate()]
+    .map(value => String(value).padStart(2, '0')).join('-'));
 const pattern = ref([]);
 const patternStorage = 'jobs.vue.gesture-demo';
 let dragging = false;
 let cycle;
 let rect;
+let carouselPointer;
 function choose(option) {
     selected.value = option;
     feedback.value = `已选：${option}`;
+    closeDropdown();
+}
+function closeDropdown() {
+    if (!menu.value) return;
     menu.value = false;
+    dropdownTrigger.value?.focus();
 }
 function alert() {
     browser.showModal({
-        title: props.id === 'UIAlertDemoVC' ? '系统弹出框' : '确认操作',
+        title: '网页对话框',
         content: '请选择确定或取消。',
         success: result => { feedback.value = result.confirm ? '已确定' : '已取消'; },
     });
@@ -92,7 +98,19 @@ function selectDate(event) {
 }
 function carouselChange(event) {
     value.value = event.detail.current;
-    imageError.value = false;
+}
+function startCarouselSwipe(event) {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    carouselPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+}
+function finishCarouselSwipe(event) {
+    if (carouselPointer?.id !== event.pointerId) return;
+    const dx = event.clientX - carouselPointer.x;
+    const dy = event.clientY - carouselPointer.y;
+    carouselPointer = undefined;
+    if (Math.abs(dx) > Math.max(36, Math.abs(dy))) {
+        value.value = (value.value + (dx < 0 ? 1 : images.length - 1)) % images.length;
+    }
 }
 function acquireGrid() {
     if (!instance?.proxy)
@@ -160,7 +178,7 @@ function resetPattern() {
     feedback.value = '已清除演示图案';
 }
 onMounted(() => {
-    if (props.id === 'FoldTableDemoVC' || props.id === 'UITableViewCellCornerDemoVC' || props.id.startsWith('JobsButtonCoverCellDemoListVC.'))
+    if (props.id === 'FoldTableDemoVC')
         loadRows();
     if (mode.value === 'gesture')
         void nextTick(acquireGrid);
@@ -172,10 +190,10 @@ onUnmounted(() => clearTimeout(cycle));
   <div class="lab">
     <template v-if="mode === 'field'">
       <span class="lab-headline">{{ id === 'UITextViewDemoVC' ? '多行文本输入' : '普通输入与密码' }}</span>
-      <textarea v-if="id === 'UITextViewDemoVC'" v-model="typed" maxlength="160" placeholder="输入多行文本" auto-height />
-      <input v-else v-model="typed" placeholder="输入文本" confirm-type="next" />
+      <textarea v-if="id === 'UITextViewDemoVC'" v-model="typed" maxlength="160" placeholder="输入多行文本" />
+      <input v-else v-model="typed" placeholder="输入文本" enterkeyhint="next" />
       <template v-if="id !== 'UITextViewDemoVC'">
-        <input v-model="second" :type="reveal ? 'text' : 'password'" placeholder="输入密码" confirm-type="done" />
+        <input v-model="second" :type="reveal ? 'text' : 'password'" placeholder="输入密码" enterkeyhint="done" />
         <button class="secondary" @click="reveal = !reveal">{{ reveal ? '隐藏密码' : '显示密码' }}</button>
       </template>
       <span class="lab-caption">输入 {{ typed.length }} 个字符</span>
@@ -185,10 +203,11 @@ onUnmounted(() => clearTimeout(cycle));
       </div>
     </template>
     <template v-else-if="mode === 'overlay'">
-      <div v-if="id === 'FSPopoverDemoVC' || id === 'JobsContextMenuDemoVC'" class="dropdown">
-        <button @click="menu = !menu" v-longpress="() => { menu = true }">{{ selected || '展开选择' }} ▾</button>
-        <div v-if="menu" class="lab-card dropdown-panel">
-          <button v-for="option in options" :key="option" class="secondary" @click="choose(option)">{{ option }}</button>
+      <div v-if="id === 'FSPopoverDemoVC'" class="dropdown" @keydown.esc.stop="closeDropdown">
+        <button ref="dropdownTrigger" :aria-expanded="menu" aria-controls="demo-dropdown"
+          @click="menu = !menu" v-longpress="() => { menu = true }">{{ selected || '展开选择' }} ▾</button>
+        <div v-show="menu" id="demo-dropdown" class="lab-card dropdown-panel">
+          <button v-for="option in options" :key="option" class="secondary" :aria-pressed="selected === option" @click="choose(option)">{{ option }}</button>
         </div>
       </div>
       <template v-else-if="id === 'JobsSideDrawerDemoVC'">
@@ -199,7 +218,7 @@ onUnmounted(() => clearTimeout(cycle));
         </div>
       </template>
       <button v-else-if="id === 'ToastDemoVC'" @click="showToast">显示提示</button>
-      <button v-else @click="alert">{{ id === 'UIAlertDemoVC' ? '弹出确定／取消' : '显示演示弹层' }}</button>
+      <button v-else @click="alert">弹出确定／取消</button>
     </template>
     <RefreshDirections v-else-if="id === 'JobsSwiftRefresherDemoVC'" />
     <template v-else-if="mode === 'list'">
@@ -225,21 +244,25 @@ onUnmounted(() => clearTimeout(cycle));
     </template>
     <template v-else-if="mode === 'text'">
       <div class="lab-row"><button class="secondary" @click="menu = !menu">{{ menu ? '关闭强调' : '强调文字' }}</button></div>
-      <textarea v-model="typed" placeholder="编辑后实时预览" auto-height />
+      <textarea v-model="typed" placeholder="编辑后实时预览" />
       <div class="lab-card lab-output" :class="{ emphasis: menu }" @click="feedback = '文字预览已点按'">
-        <span>{{ typed || '文字预览 · UniApp Demo' }}</span>
+        <span>{{ typed || '文字预览 · Vue Demo' }}</span>
       </div>
     </template>
     <template v-else-if="mode === 'carousel'">
-      <BrowserCarousel :current="value" circular indicator-dots :autoplay="id === 'JobsMarqueeDemoVC'" class="cards" @change="carouselChange">
+      <div class="carousel-gesture" @pointerdown="startCarouselSwipe" @pointerup="finishCarouselSwipe"
+        @pointercancel="carouselPointer = undefined">
+        <BrowserCarousel :current="value" circular indicator-dots :autoplay="id === 'JobsMarqueeDemoVC'" class="cards" @change="carouselChange">
         <BrowserSlide v-for="(image, index) in images" :key="image">
           <div class="lab-card slide">
-            <img v-if="id === 'PicLoadDemoVC' && !imageError" :src="image" class="slide-image" @error="imageError = true" />
-            <span v-else>{{ imageError ? '图片加载失败' : '卡片 ' + (index + 1) }}</span>
+            <img v-if="id === 'PicLoadDemoVC' && !failedImages.has(image)" :src="image" :alt="'示例图片 ' + (index + 1)"
+              class="slide-image" @error="failedImages.add(image)" />
+            <span v-else>{{ failedImages.has(image) ? '图片加载失败' : '卡片 ' + (index + 1) }}</span>
           </div>
         </BrowserSlide>
-      </BrowserCarousel>
-      <span class="lab-caption">滑动选择 · 当前 {{ value + 1 }}</span>
+        </BrowserCarousel>
+      </div>
+      <span class="lab-caption">滑动或点按选择 · 当前 {{ value + 1 }}</span>
       <div class="lab-row">
         <button class="secondary" @click="value = (value + 2) % 3">上一项</button>
         <button @click="value = (value + 1) % 3">下一项</button>
@@ -293,6 +316,7 @@ onUnmounted(() => clearTimeout(cycle));
 
 <style src="./lab.css"></style>
 <style scoped>
+.carousel-gesture { touch-action: pan-y; }
 .dropdown { position: relative; align-self: flex-start; }
 .dropdown-panel { position: absolute; top: 100%; left: 0; z-index: 10; min-width: 140px; display: flex; flex-direction: column; gap: 3px; }
 .drawer-preview { height: 205px; position: relative; overflow: hidden; border: 1px solid var(--border, #dadde4); border-radius: 10px; }

@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.12.0" },
   "workspaces": ["JobsByVuePackages/*"],
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --open",
     "test": "node --test Tests",
     "build": "vite build",
     "preview": "vite preview",

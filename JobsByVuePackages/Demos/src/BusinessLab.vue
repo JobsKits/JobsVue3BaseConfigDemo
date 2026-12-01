@@ -350,9 +350,10 @@ function submitAuth() {
   </div>
 
   <div v-else-if="id === 'JobsAppDoorDemoVC'" class="lab">
+    <span class="lab-caption">{{ bt('使用示例账号和密码，离开页面后清除。') }}</span>
     <div class="lab-row">
-      <button :class="{ secondary: authVariant !== 'rail' }" @click="authVariant = 'rail'">JobsAppDoor 1</button>
-      <button :class="{ secondary: authVariant !== 'cards' }" @click="authVariant = 'cards'">JobsAppDoor 2</button>
+      <button :class="{ secondary: authVariant !== 'rail' }" :aria-pressed="authVariant === 'rail'" @click="authVariant = 'rail'">{{ bt('侧轨布局') }}</button>
+      <button :class="{ secondary: authVariant !== 'cards' }" :aria-pressed="authVariant === 'cards'" @click="authVariant = 'cards'">{{ bt('卡片布局') }}</button>
     </div>
     <div v-if="session" class="lab-card business-stack">
       <span class="lab-headline">{{ session }}</span>
@@ -364,12 +365,12 @@ function submitAuth() {
       </button>
       <div :key="authVariant === 'cards' ? authMode : 'rail'" class="business-stack auth-content" :class="{ 'auth-slide': authVariant === 'cards' }">
         <span class="lab-headline">{{ submitTitle }}</span>
-        <input v-model="username" :placeholder="bt('账号')" :maxlength="40" />
+        <input v-model="username" autocomplete="off" :placeholder="bt('账号')" :maxlength="40" />
         <div class="password-row">
-          <input v-model="password" :password="!showPassword" :placeholder="bt('密码')" :maxlength="64" />
+          <input v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" :placeholder="bt('密码')" :maxlength="64" />
           <button class="secondary" @click="showPassword = !showPassword">{{ bt(showPassword ? '隐藏密码' : '显示密码') }}</button>
         </div>
-        <input v-if="authMode !== 'login'" v-model="confirmPassword" :password="!showPassword" :placeholder="bt('确认密码')" :maxlength="64" />
+        <input v-if="authMode !== 'login'" v-model="confirmPassword" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" :placeholder="bt('确认密码')" :maxlength="64" />
         <button @click="submitAuth">{{ submitTitle }}</button>
         <div v-if="authVariant === 'cards' || authMode === 'login'" class="lab-row">
           <button v-if="authVariant === 'cards'" class="secondary" @click="changeAuthMode(authMode === 'login' ? 'register' : 'login')">{{ bt(authMode === 'login' ? '注册' : '登录') }}</button>

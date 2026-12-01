@@ -1,16 +1,291 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
-import { catalog, findCatalogEntry, searchCatalog, translateCatalogText } from '@jobs-vue/catalog';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
+import { canonicalDemoID, catalog, findCatalogEntry, findCatalogReference, getWebDisposition, searchCatalogGroups, translateCatalogText } from '@jobs-vue/catalog';
 import DemoScreen from '@jobs-vue/demos/DemoScreen.vue';
 import { supportsDemo } from '@jobs-vue/demos';
-import { locale, observeSystemPreferences, prefs, rememberSearch, rememberVisit, scheme, setPreference, themes, tr } from '@jobs-vue/shell';
+import { locale, observeSystemPreferences, prefs, rememberSearch, rememberVisit, restorePreferences, scheme, setPreference, themes, tr } from '@jobs-vue/shell';
 import { browser } from '@jobs-vue/shell/browser';
-import PreferenceMenu from './PreferenceMenu.vue';
+import DemoDrawer from './DemoDrawer.vue';
+import DemoDrawerPage from './DemoDrawerPage.vue';
+import DemoFloatingControls from './DemoFloatingControls.vue';
+import DemoGroups from './DemoGroups.vue';
 import DemoList from './DemoList.vue';
+import DemoSettings from './DemoSettings.vue';
+import DemoSplash from './DemoSplash.vue';
+import RootWorldClock from './RootWorldClock.vue';
 
-const path = () => window.location.hash.slice(1);
-const current = ref(path());
+const encodedDemo = (id) => 'demo/' + encodeURIComponent(id);
+function readRoute() {
+  const route = window.location.hash.slice(1);
+  const id = demoIDAt(route);
+  if (!id) return route;
+  const canonical = canonicalDemoID(id);
+  if (canonical === id) return route;
+  const target = encodedDemo(canonical);
+  history.replaceState(history.state, '', '#' + target);
+  return target;
+}
+const current = ref(readRoute());
+const splash = ref(prefs.showSplash && !current.value);
+const drawerOpen = ref(false);
+const functionOpen = ref(false);
+const searching = ref(false);
 const query = ref('');
+const searchInput = ref();
+const menuTrigger = ref();
+const drawerTrigger = ref();
+const menuRoot = ref();
+const pinnedIDs = computed(() => new Set(prefs.pinned.map(canonicalDemoID)));
+const pinned = computed(() => [...pinnedIDs.value].map(findCatalogEntry).filter((entry) => rootGroupByDemo.has(entry?.id)));
+const recent = computed(() => [...new Set(prefs.recent.map(canonicalDemoID))].map(findCatalogEntry).filter((entry) => rootGroupByDemo.has(entry?.id)));
+const groups = computed(() => {
+  const ordered = new Set([...prefs.order, ...catalog.map(({ id }) => id)]);
+  const other = catalog.find(({ id }) => id === 'other');
+  ordered.delete('other');
+  return [...[...ordered].map(findCatalogEntry).filter((entry) => catalog.includes(entry)), other];
+});
+const homeGroups = computed(() => groups.value
+  .map((group) => ({ ...group, children: group.children.filter(({ id }) => !pinnedIDs.value.has(id)) }))
+  .filter(({ children }) => children.length));
+const expanded = ref(new Set(homeGroups.value.length ? [homeGroups.value[0].id] : []));
+const searchExpanded = ref(new Set());
+const searchGroups = computed(() => searchCatalogGroups(query.value, locale.value, groups.value));
+const searchCount = computed(() => searchGroups.value.reduce((total, group) => total + group.children.length, 0));
+const routeHref = (route) => route ? '#' + route : '#';
+const text = (value) => translateCatalogText(value ?? '', locale.value);
+const rootGroupByDemo = new Map();
+function indexDemoGroup(entries, group) {
+  for (const entry of entries) {
+    rootGroupByDemo.set(entry.id, group);
+    if (entry.children) indexDemoGroup(entry.children, group);
+  }
+}
+for (const group of catalog) indexDemoGroup(group.children, group);
+const activeDemo = computed(() => demoAt(current.value));
+const referenceDemo = computed(() => {
+  if (activeDemo.value) return undefined;
+  const id = demoIDAt(current.value);
+  if (!id || getWebDisposition(id) === 'available') return undefined;
+  return findCatalogReference(id);
+});
+const archivedExplanation = {
+  native: '该示例适用于原生宿主。',
+  limited: '浏览器能提供部分相关能力，目前没有对应的 Web 示例。',
+  unpublished: '该示例尚未提供可运行的浏览器版本。',
+  forbidden: '浏览器 Fetch 禁止使用此 HTTP 方法。',
+};
+const previousRoute = computed(() => current.value ? history.state?.jobsPrevious || '' : '');
+const isHome = computed(() => current.value === '');
+const inSearch = computed(() => isHome.value && searching.value);
+const isSettings = computed(() => current.value === 'settings');
+const pageTitles = {
+  settings: '设置', recent: '最近使用', pinned: '置顶', about: '关于', 'user-info': '用户与设备信息',
+  'crash-log': '浏览器诊断', 'world-clock': '世界时钟', 'tab-messages': '消息', 'tab-profile': '我的',
+};
+const title = computed(() => {
+  if (activeDemo.value) return text(activeDemo.value.title);
+  return tr(referenceDemo.value ? '旧版 Demo 链接' : pageTitles[current.value] || '功能实验室');
+});
+const separator = computed(() => activeDemo.value ? title.value.indexOf('@') : -1);
+const mainTitle = computed(() => separator.value < 0 ? title.value : title.value.slice(0, separator.value).trim());
+const subTitle = computed(() => isHome.value ? 'JobsVue3BaseConfigDemo' : separator.value < 0 ? '' : title.value.slice(separator.value + 1).trim());
+const tabs = [['', '⌂', 'Demo'], ['tab-messages', '◉', '消息'], ['tab-profile', '♙', '我的']];
+const showThemeMenu = computed(() => Boolean(activeDemo.value) || ['recent', 'world-clock', 'crash-log', 'user-info'].includes(current.value));
+const themeChoices = [themes[1], themes[2], themes[0]];
+const showTabs = computed(() => prefs.usesTabBarEntry && !inSearch.value && tabs.some(([route]) => route === current.value));
+const asset = (name) => new URL('static/' + name, document.baseURI).href;
+
+let homeOffset = 0;
+let searchReturnOffset = 0;
+let searchOffset = 0;
+let departedFromHomeForDemo = false;
+let stopObserving;
+let priorScrollRestoration;
+let drawerTouch;
+
+function demoIDAt(route) {
+  if (!route.startsWith('demo/')) return undefined;
+  try {
+    return decodeURIComponent(route.slice(5));
+  } catch {
+    return undefined;
+  }
+}
+
+function demoAt(route) {
+  const entry = findCatalogEntry(demoIDAt(route));
+  return catalog.includes(entry) ? undefined : entry;
+}
+
+function onNavigation() {
+  const route = readRoute();
+  const previous = current.value;
+  if (route === previous) return;
+  if (!previous) {
+    if (searching.value) searchOffset = window.scrollY;
+    else {
+      homeOffset = window.scrollY;
+      departedFromHomeForDemo = Boolean(demoAt(route));
+    }
+  }
+  const leaving = demoAt(previous);
+  current.value = route;
+  drawerOpen.value = false;
+  functionOpen.value = false;
+  if (import.meta.env.DEV && leaving && prefs.showDeinitTips && supportsDemo(leaving.id)) {
+    browser.showToast({ title: tr('已离开：%@').replace('%@', text(leaving.title)), icon: 'none' });
+  }
+  if (route) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (!searching.value && departedFromHomeForDemo && prefs.collapseOnReturn) {
+    expanded.value = new Set();
+    if (prefs.returnToTop) homeOffset = 0;
+  }
+  departedFromHomeForDemo = false;
+  nextTick(() => window.scrollTo(0, searching.value ? searchOffset : homeOffset));
+}
+
+function navigate(route) {
+  if (route === current.value) {
+    drawerOpen.value = false;
+    functionOpen.value = false;
+    return;
+  }
+  history.pushState({ jobsPrevious: current.value }, '', routeHref(route));
+  onNavigation();
+}
+
+function plainClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey;
+}
+
+function follow(event, route) {
+  if (!plainClick(event)) return;
+  event.preventDefault();
+  navigate(route);
+}
+
+function goBack(event) {
+  if (!plainClick(event)) return;
+  event.preventDefault();
+  if (typeof history.state?.jobsPrevious === 'string') history.back();
+  else navigate('');
+}
+
+function openDemo(event, id) {
+  if (!plainClick(event)) return;
+  if (inSearch.value) rememberSearch(query.value);
+  follow(event, encodedDemo(id));
+}
+
+function toggleGroup(id) {
+  const state = inSearch.value ? searchExpanded : expanded;
+  const next = new Set(state.value);
+  if (!next.delete(id)) next.add(id);
+  state.value = next;
+}
+
+function toggleAll() {
+  expanded.value = expanded.value.size ? new Set() : new Set(homeGroups.value.map(({ id }) => id));
+  functionOpen.value = false;
+}
+
+function pin(id) {
+  const wasPinned = pinnedIDs.value.has(id);
+  const next = wasPinned ? prefs.pinned.filter((item) => canonicalDemoID(item) !== id) : [...prefs.pinned, id];
+  setPreference('pinned', next);
+  if (inSearch.value) return;
+  if (wasPinned) {
+    const group = rootGroupByDemo.get(id);
+    if (group) expanded.value = new Set([...expanded.value, group.id]);
+  } else {
+    nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+}
+
+function moveGroup(id, targetId) {
+  const ids = groups.value.map(({ id: groupId }) => groupId);
+  const from = ids.indexOf(id);
+  const to = ids.indexOf(targetId);
+  if (id === 'other' || targetId === 'other' || from < 0 || to < 0 || from === to) return;
+  ids.splice(from, 1);
+  ids.splice(to, 0, id);
+  setPreference('order', ids);
+}
+
+function groupNumber(id) {
+  const index = homeGroups.value.findIndex((group) => group.id === id);
+  return index < 0 ? null : index + 1 + Number(pinned.value.length > 0);
+}
+
+function openSearch() {
+  searchReturnOffset = window.scrollY;
+  functionOpen.value = false;
+  drawerOpen.value = false;
+  searching.value = true;
+  window.scrollTo(0, 0);
+  nextTick(() => searchInput.value?.focus({ preventScroll: true }));
+}
+
+function closeSearch() {
+  searching.value = false;
+  query.value = '';
+  nextTick(() => {
+    menuTrigger.value?.focus({ preventScroll: true });
+    window.scrollTo(0, searchReturnOffset);
+  });
+}
+
+function useHistoryTerm(term) {
+  query.value = term;
+  searchInput.value?.focus({ preventScroll: true });
+}
+
+function submitSearch() {
+  rememberSearch(query.value);
+  searchInput.value?.blur();
+}
+
+function selectTheme(theme) {
+  setPreference('theme', theme);
+  functionOpen.value = false;
+  menuTrigger.value?.focus();
+}
+
+function refreshRecent() {
+  functionOpen.value = false;
+  try {
+    prefs.recent = restorePreferences(window.localStorage).recent;
+  } catch {
+    // The session still has its recent list when the browser disables storage.
+  }
+}
+
+function closeDrawer() {
+  drawerOpen.value = false;
+  nextTick(() => drawerTrigger.value?.focus({ preventScroll: true }));
+}
+
+function startDrawerSwipe(event) {
+  if (!isHome.value || searching.value || drawerOpen.value || splash.value) return;
+  const touch = event.touches[0];
+  if (touch.clientX <= 18) drawerTouch = { x: touch.clientX, y: touch.clientY };
+}
+
+function endDrawerSwipe(event) {
+  const start = drawerTouch;
+  drawerTouch = undefined;
+  if (!start) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - start.x;
+  if (dx > 52 && dx > Math.abs(touch.clientY - start.y)) {
+    drawerOpen.value = true;
+    functionOpen.value = false;
+  }
+}
+
 function confirmClearHistory() {
   browser.showModal({
     title: tr('清空历史'),
@@ -22,225 +297,200 @@ function confirmClearHistory() {
     },
   });
 }
-const group = ref(catalog[0].id);
-const splash = ref(prefs.showSplash && !current.value);
-const seconds = ref(5);
-const clock = ref(Date.now());
-const navOpen = ref(false);
-const orderEdit = ref(false);
-const pinned = computed(() => prefs.pinned.map(findCatalogEntry).filter(Boolean));
-const recent = computed(() => prefs.recent.map(findCatalogEntry).filter(Boolean));
-const groups = computed(() => {
-  const index = new Map(catalog.map((item) => [item.id, item]));
-  const order = prefs.order.map((id) => {
-    const item = index.get(id);
-    index.delete(id);
-    return item;
-  }).filter((item) => item && item.id !== 'other');
-  return [...order, ...[...index.values()].filter((item) => item.id !== 'other'), catalog.find((item) => item.id === 'other')];
+
+function escape() {
+  if (splash.value) splash.value = false;
+  else if (drawerOpen.value) closeDrawer();
+  else if (functionOpen.value) {
+    functionOpen.value = false;
+    menuTrigger.value?.focus();
+  } else if (inSearch.value && !document.querySelector('dialog[open]')) closeSearch();
+}
+
+function outsideMenu(event) {
+  if (functionOpen.value && !menuRoot.value?.contains(event.target)) functionOpen.value = false;
+}
+
+watch(searchGroups, (matches) => {
+  searchExpanded.value = new Set(matches.map(({ id }) => id));
 });
-const selectedGroup = computed(() => groups.value.find((item) => item.id === group.value));
-const activeDemo = computed(() => {
-  if (!current.value.startsWith('demo/')) return undefined;
-  try { return findCatalogEntry(decodeURIComponent(current.value.slice(5))); }
-  catch { return undefined; }
-});
-const isHome = computed(() => !current.value);
-const results = computed(() => searchCatalog(query.value, locale.value));
-const selection = computed(() => current.value === 'recent' ? recent.value : current.value === 'pinned' ? pinned.value :
-  query.value.trim() ? results.value : selectedGroup.value?.children ?? []);
-const isSettings = computed(() => current.value === 'settings');
-const themeName = computed(() => themes.find(([value]) => value === prefs.theme)?.[2]);
-const normalizedTitle = (value) => translateCatalogText(value ?? '', locale.value);
-const routeHref = (id) => '#demo/' + encodeURIComponent(id);
-const title = computed(() => activeDemo.value ? normalizedTitle(activeDemo.value.title) :
-  current.value === 'settings' ? tr('设置') : current.value === 'recent' ? tr('最近使用') :
-    current.value === 'pinned' ? tr('置顶') : current.value === 'about' ? tr('关于') : tr('功能实验室'));
-const asset = (name) => new URL('static/' + name, document.baseURI).href;
-const available = (item) => item.children?.length || supportsDemo(item.id);
-let clockTimer;
-let splashTimer;
-let stopObserving;
-
-function hideSplash() {
-  splash.value = false;
-  window.clearInterval(splashTimer);
-}
-
-function onNavigation() {
-  current.value = path();
-  navOpen.value = false;
-  if (prefs.returnToTop) window.scrollTo(0, 0);
-}
-
-function selectGroup(id) {
-  group.value = group.value === id ? '' : id;
-  query.value = '';
-  if (!isHome.value) window.location.hash = '';
-}
-
-function pin(id) {
-  setPreference('pinned', prefs.pinned.includes(id) ? prefs.pinned.filter((item) => item !== id) : [...prefs.pinned, id]);
-}
-
-function selectDemo(event, id) {
-  if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  rememberSearch(query.value);
-  rememberVisit(id);
-}
-
-function moveGroup(id, delta) {
-  const ids = groups.value.filter((item) => item.id !== 'other').map((item) => item.id);
-  const from = ids.indexOf(id);
-  const to = from + delta;
-  if (from < 0 || to < 0 || to >= ids.length) return;
-  [ids[from], ids[to]] = [ids[to], ids[from]];
-  setPreference('order', ids);
-}
-
-function cycleTheme() {
-  const currentIndex = themes.findIndex(([mode]) => mode === prefs.theme);
-  setPreference('theme', themes[(currentIndex + 1) % themes.length][0]);
-}
-
-watch(activeDemo, (demo) => { if (demo) rememberVisit(demo.id); }, { immediate: true });
-watch(isHome, (home, wasHome) => { if (home && !wasHome && prefs.collapseOnReturn && !query.value) group.value = ''; });
 watchEffect(() => {
   document.documentElement.dataset.theme = scheme.value;
   document.documentElement.lang = locale.value;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', scheme.value === 'dark' ? '#15161b' : '#ffffff');
   document.title = title.value + ' · Jobs Vue 3';
 });
 onMounted(() => {
   stopObserving = observeSystemPreferences();
+  if (activeDemo.value) rememberVisit(activeDemo.value.id);
+  priorScrollRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', onNavigation);
   window.addEventListener('hashchange', onNavigation);
-  clockTimer = window.setInterval(() => { clock.value = Date.now(); }, 1000);
-  if (splash.value) splashTimer = window.setInterval(() => { if (--seconds.value <= 0) hideSplash(); }, 1000);
+  document.addEventListener('pointerdown', outsideMenu);
+});
+watch(activeDemo, (demo) => {
+  if (demo) rememberVisit(demo.id);
 });
 onBeforeUnmount(() => {
   stopObserving?.();
+  history.scrollRestoration = priorScrollRestoration;
+  window.removeEventListener('popstate', onNavigation);
   window.removeEventListener('hashchange', onNavigation);
-  window.clearInterval(clockTimer);
-  window.clearInterval(splashTimer);
+  document.removeEventListener('pointerdown', outsideMenu);
 });
 </script>
 
 <template>
-  <div class="web-lab" @keydown.esc="navOpen = false; hideSplash()">
-    <header class="global-header">
-      <div class="header-content">
-        <button class="tool-button mobile-nav" :aria-expanded="navOpen" :aria-label="tr('菜单')" @click="navOpen = !navOpen">☰</button>
-        <a href="#" class="brand" @click="query = ''">
-          <img :src="asset('jobs.png')" alt="" width="34" height="34" />
-          <span>{{ tr('功能实验室') }} <small>Vue 3</small></span>
-        </a>
-        <time v-if="prefs.showClock" class="header-clock">{{ new Date(clock).toLocaleTimeString(locale, { hour12: false }) }}</time>
-        <PreferenceMenu v-if="!isSettings" />
-      </div>
-    </header>
-
-    <div class="workspace">
-      <aside class="directory" :class="{ 'directory-open': navOpen }">
-        <nav :aria-label="tr('功能实验室')">
-          <div class="nav-utilities">
-            <a href="#pinned">{{ tr('置顶') }}</a>
-            <a href="#recent">{{ tr('最近使用') }}</a>
-            <a href="#settings">{{ tr('设置') }}</a>
-            <a href="#about">{{ tr('关于') }}</a>
-          </div>
-          <div class="nav-title"><strong>{{ tr('Demo 目录') }}</strong>
-            <button class="small-button" :aria-pressed="orderEdit" @click="orderEdit = !orderEdit">{{ tr(orderEdit ? '完成' : '排序') }}</button>
-          </div>
-          <div v-for="item in groups" :key="item.id" class="group-item desktop-groups">
-            <button class="group-button" :aria-pressed="group === item.id && !query && isHome" @click="selectGroup(item.id); navOpen = false">
-              <span>{{ normalizedTitle(item.title) }}</span><small>{{ item.children.length }}</small>
-            </button>
-            <div v-if="orderEdit && item.id !== 'other'" class="order-tools">
-              <button class="small-button" :aria-label="tr('上移')" @click="moveGroup(item.id, -1)">↑</button>
-              <button class="small-button" :aria-label="tr('下移')" @click="moveGroup(item.id, 1)">↓</button>
-            </div>
-          </div>
-        </nav>
-      </aside>
-
-      <main class="working-area" id="main">
-        <div v-if="isHome" class="search-field">
-          <label for="demo-search">{{ tr('搜索 Demo') }}</label>
-          <form role="search" @submit.prevent="rememberSearch(query)">
-            <input id="demo-search" v-model="query" type="search" :placeholder="tr('搜索 Demo')" autocomplete="off" />
-            <button class="tool-button" type="submit">{{ tr('搜索') }}</button>
-          </form>
-          <div v-if="!query && prefs.history.length" class="search-history">
-            <span v-for="term in prefs.history.slice(0, 5)" :key="term" class="search-history-item">
-              <button class="small-button" @click="query = term">{{ term }}</button>
-              <button class="small-button" :aria-label="tr('删除') + ' ' + term"
-                @click="setPreference('history', prefs.history.filter(item => item !== term))">×</button>
+  <div class="web-lab" :data-list-text="prefs.listTextMode" @keydown.esc="escape">
+    <DemoDrawer :open="drawerOpen" :mode="prefs.drawerContentMode" @close="closeDrawer" @navigate="navigate" />
+    <div
+      class="lab-page"
+      :class="{ 'drawer-following': drawerOpen && prefs.drawerContentMode === 'following', 'with-tabs': showTabs }"
+      :inert="drawerOpen || splash"
+      @touchstart.passive="startDrawerSwipe" @touchend.passive="endDrawerSwipe" @touchcancel="drawerTouch = undefined"
+    >
+      <header v-if="!inSearch" class="global-header">
+        <div class="header-content">
+          <button v-if="isHome" ref="drawerTrigger" class="nav-pill nav-drawer" :aria-label="tr('菜单')" :aria-expanded="drawerOpen"
+            @click="drawerOpen = !drawerOpen; functionOpen = false">
+            <span class="drawer-icon" aria-hidden="true">•<i></i>•<i></i>•<i></i></span>
+          </button>
+          <a v-else-if="!showTabs" class="back-link" :href="routeHref(previousRoute)" @click="goBack">
+            <span class="back-chevron" aria-hidden="true"></span>{{ tr('返回') }}
+          </a>
+          <h1 class="navigation-title">
+            <span class="navigation-primary">
+              <img v-if="isHome" :src="asset('jobs.png')" alt="" width="20" height="20" />
+              <span>{{ mainTitle }}</span>
             </span>
-            <button class="small-button" @click="confirmClearHistory">{{ tr('清空历史') }}</button>
+            <small v-if="subTitle">{{ subTitle }}</small>
+          </h1>
+          <div v-if="isHome || showThemeMenu" ref="menuRoot" class="function-trigger">
+            <button ref="menuTrigger" class="nav-pill" :class="{ 'nav-demo-more': !isHome }"
+              :aria-label="tr(isHome ? '功能菜单' : functionOpen ? '收起主题与页面操作' : '展开主题与页面操作')"
+              :aria-expanded="functionOpen" aria-controls="function-menu"
+              @click="functionOpen = !functionOpen">
+              <span class="ellipsis-icon" aria-hidden="true">•••</span>
+            </button>
+            <Transition name="roll">
+              <div v-if="functionOpen" id="function-menu" class="function-menu" :class="{ 'theme-actions': !isHome }">
+                <template v-if="isHome">
+                  <button @click="openSearch"><span class="search-icon" aria-hidden="true"></span>{{ tr('搜索 Demo') }}</button>
+                  <button @click="toggleAll"><span class="row-chevron" :class="{ 'chevron-up': expanded.size }" aria-hidden="true"></span>{{ tr(expanded.size ? '全部收缩' : '全部展开') }}</button>
+                  <a href="#settings" @click="follow($event, 'settings')"><span aria-hidden="true">⚙</span>{{ tr('设置') }}</a>
+                </template>
+                <template v-else>
+                  <button v-for="[theme, icon, label] in themeChoices" :key="theme" :aria-pressed="theme === prefs.theme" @click="selectTheme(theme)">
+                    <span aria-hidden="true">{{ theme === prefs.theme ? '✓' : icon }}</span>{{ tr(label) }}
+                  </button>
+                  <button v-if="current === 'recent'" @click="refreshRecent"><span aria-hidden="true">↻</span>{{ tr('刷新') }}</button>
+                </template>
+              </div>
+            </Transition>
           </div>
         </div>
+      </header>
 
-        <template v-if="isHome || ['recent', 'pinned'].includes(current)">
-          <div :class="{ 'desktop-groups': isHome && !query.trim() }">
-            <h1>{{ isHome && query.trim() ? tr('搜索结果') : isHome && selectedGroup ? normalizedTitle(selectedGroup.title) : title }}</h1>
-            <DemoList v-if="selection.length" :entries="selection" @open="selectDemo" @pin="pin" />
-            <p v-else class="empty-state">{{ query.trim() ? tr('没有匹配的 Demo') : isHome ? tr('请选择分组') : tr('暂无数据') }}</p>
-          </div>
-          <div v-if="isHome && !query.trim()" class="mobile-groups">
-            <h1>{{ title }}</h1>
-            <section v-for="(item, index) in groups" :id="'group-' + item.id" :key="item.id" class="mobile-group">
-              <h2>
-                <button class="group-button" :aria-expanded="group === item.id" :aria-controls="'entries-' + item.id" @click="selectGroup(item.id)">
-                  <span class="group-number" aria-hidden="true">{{ index + 1 }}</span>
-                  <span class="group-label">{{ normalizedTitle(item.title) }}</span>
-                  <small>{{ item.children.length }}</small>
-                  <span aria-hidden="true">{{ group === item.id ? '⌄' : '›' }}</span>
-                </button>
-              </h2>
-              <div v-if="orderEdit && item.id !== 'other'" class="order-tools">
-                <button class="small-button" :aria-label="tr('上移')" @click="moveGroup(item.id, -1)">↑</button>
-                <button class="small-button" :aria-label="tr('下移')" @click="moveGroup(item.id, 1)">↓</button>
+      <main id="main" class="working-area" :class="{ 'catalog-page': isHome, 'settings-page': isSettings }">
+        <template v-if="isHome">
+          <template v-if="inSearch">
+            <form class="search-field" role="search" @submit.prevent="submitSearch">
+              <div class="search-input">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input ref="searchInput" v-model="query" :aria-label="tr('搜索 Demo')" :placeholder="tr('输入关键词搜索 Demo')"
+                  type="search" autocomplete="off" enterkeyhint="search" />
+                <button v-if="query" type="button" class="clear-query" :aria-label="tr('清空关键词')" @click="useHistoryTerm('')">×</button>
               </div>
-              <DemoList v-show="group === item.id" :id="'entries-' + item.id" :entries="item.children" @open="selectDemo" @pin="pin" />
+              <button type="button" class="text-button" @click="closeSearch">{{ tr('取消') }}</button>
+            </form>
+            <template v-if="query.trim()">
+              <p v-if="!searchCount" class="empty-state">
+                <strong>{{ tr('没有匹配的 Demo') }}</strong>
+                <span>{{ tr('试试其他关键词，或清空后查看搜索历史。') }}</span>
+              </p>
+              <DemoGroups v-else :groups="searchGroups" :expanded="searchExpanded" :group-number="groupNumber" :query="query"
+                @toggle="toggleGroup" @open="openDemo" @pin="pin" />
+            </template>
+            <section v-else class="search-history">
+              <header>
+                <h2>{{ tr('搜索历史') }}</h2>
+                <button v-if="prefs.history.length" class="text-button" @click="confirmClearHistory">{{ tr('清空历史') }}</button>
+              </header>
+              <ul v-if="prefs.history.length" class="result-list">
+                <li v-for="term in prefs.history" :key="term">
+                  <button class="history-term" @click="useHistoryTerm(term)"><span aria-hidden="true">◷</span>{{ term }}</button>
+                  <button class="row-action" :aria-label="tr('删除') + ' ' + term"
+                    @click="setPreference('history', prefs.history.filter((item) => item !== term))">×</button>
+                </li>
+              </ul>
+              <p v-else class="empty-state"><strong>{{ tr('暂无搜索历史') }}</strong><span>{{ tr('输入关键词，查找 Demo。') }}</span></p>
             </section>
-          </div>
+          </template>
+          <template v-else>
+            <section v-if="pinned.length" class="catalog-card pinned-card">
+              <h2 class="group-header">
+                <span class="group-number" aria-hidden="true">1</span>
+                <span class="group-copy">
+                  <span>{{ tr('置顶') }} ({{ pinned.length }})</span>
+                  <small>{{ pinned.length }} Demo · {{ tr('已置顶') }}</small>
+                </span>
+              </h2>
+              <DemoList :entries="pinned" catalog-rows pin-actions @open="openDemo" @pin="pin" />
+            </section>
+            <DemoGroups :groups="homeGroups" :expanded="expanded" :group-number="groupNumber" sortable
+              @toggle="toggleGroup" @open="openDemo" @pin="pin" @move="moveGroup" />
+          </template>
         </template>
 
-        <template v-else>
-          <a class="back-link" href="#">{{ tr('返回') }}</a>
-          <h1>{{ title }}</h1>
-          <div v-if="isSettings" class="settings-panel">
-            <button class="setting-row" @click="cycleTheme"><span>{{ tr('主题切换') }}</span><strong>{{ tr(themeName) }}</strong></button>
-            <div class="setting-row"><span>{{ tr('语言') }}</span><PreferenceMenu :show-theme="false" /></div>
-            <label v-for="[key, label] in [['showSplash', '启动开屏'], ['showClock', '显示时钟'], ['collapseOnReturn', '返回时折叠分组'], ['returnToTop', '返回顶部']]" :key="key" class="setting-row">
-              <span>{{ tr(label) }}</span><input type="checkbox" :checked="prefs[key]" @change="setPreference(key, $event.target.checked)" />
-            </label>
-          </div>
-          <div v-else-if="current === 'about'" class="settings-panel about">
-            <img :src="asset('jobs.png')" alt="" width="68" height="68" />
-            <strong>Jobs Vue 3</strong>
-            <p>{{ tr('功能实验室') }}</p>
-          </div>
-          <template v-else-if="activeDemo">
-            <p v-if="!['JobsAvatarHistoryDemoVC', 'MessageListDemoVC'].includes(activeDemo.id)" class="detail-id">{{ activeDemo.id }}</p>
-            <ul v-if="activeDemo.children?.length" class="result-list">
-              <li v-for="item in activeDemo.children" :key="item.id">
-                <a class="demo-link" :href="routeHref(item.id)" @click="selectDemo($event, item.id)">
-                  <span>{{ normalizedTitle(item.title) }}</span>
-                  <small v-if="activeDemo.id !== 'HomeLinkageDemoListVC'">{{ item.id }}</small>
-                  <small v-else-if="item.subtitle">{{ item.subtitle }}</small>
-                </a>
-                <span v-if="!available(item)" class="pending">{{ tr('待移植') }}</span>
-              </li>
-            </ul>
-            <DemoScreen v-else :key="activeDemo.id" :entry="activeDemo" />
-          </template>
+        <DemoSettings v-else-if="isSettings" />
+        <template v-else-if="['recent', 'pinned'].includes(current)">
+          <DemoList v-if="(current === 'recent' ? recent : pinned).length" :entries="current === 'recent' ? recent : pinned"
+            :subtitle="current === 'recent' ? (item) => text(rootGroupByDemo.get(item.id)?.title) : undefined"
+            :pin-actions="current === 'pinned'" @open="openDemo" @pin="pin" />
+          <button v-else-if="current === 'recent'" class="empty-state refresh-empty" @click="refreshRecent">
+            <span aria-hidden="true">◷</span>
+            <strong>{{ tr('尚无最近使用') }}</strong>
+            <span>{{ tr('打开一个 Demo 后会显示在这里，点击重新加载') }}</span>
+          </button>
           <p v-else class="empty-state">{{ tr('暂无数据') }}</p>
         </template>
+        <template v-else-if="activeDemo">
+          <DemoList v-if="activeDemo.children?.length" :entries="activeDemo.children" @open="openDemo" />
+          <template v-else>
+            <p v-if="activeDemo.subtitle" class="demo-scope">{{ text(activeDemo.subtitle) }}</p>
+            <DemoScreen :key="activeDemo.id" :entry="activeDemo" />
+          </template>
+        </template>
+        <div v-else-if="referenceDemo" class="empty-state">
+          <strong>{{ text(referenceDemo.title) }}</strong>
+          <span>{{ tr(archivedExplanation[getWebDisposition(referenceDemo.id)]) }}</span>
+          <a href="#" @click="follow($event, '')">{{ tr('返回目录') }}</a>
+        </div>
+        <div v-else-if="current === 'about'" class="about">
+          <img :src="asset('jobs.png')" alt="" width="68" height="68" />
+          <strong>JobsVue3BaseConfigDemo</strong>
+          <p>{{ tr('功能实验室') }}</p>
+        </div>
+        <RootWorldClock v-else-if="current === 'world-clock'" />
+        <DemoScreen v-else-if="current === 'tab-messages'" :entry="{ id: 'MessageListDemoVC' }" />
+        <DemoDrawerPage v-else-if="['user-info', 'crash-log'].includes(current)" :route="current" />
+        <section v-else-if="current === 'tab-profile'" class="utility-links">
+          <a href="#user-info" @click="follow($event, 'user-info')">
+            {{ tr('用户信息') }} <span class="row-chevron" aria-hidden="true"></span>
+          </a>
+          <a href="#settings" @click="follow($event, 'settings')">{{ tr('设置') }} <span class="row-chevron" aria-hidden="true"></span></a>
+        </section>
+        <p v-else class="empty-state">{{ tr('暂无数据') }}</p>
       </main>
+      <nav v-if="showTabs" class="entry-tabs" :aria-label="tr('启动入口')">
+        <a v-for="[route, icon, name] in tabs" :key="route" :href="routeHref(route)"
+          :aria-current="route === current ? 'page' : undefined" @click="follow($event, route)">
+          <span aria-hidden="true">{{ icon }}</span>{{ tr(name) }}
+        </a>
+      </nav>
     </div>
-    <div v-if="splash" class="launch-splash" role="dialog" aria-modal="true" :aria-label="tr('启动开屏')">
-      <img :src="asset('splash.jpg')" alt="" />
-      <button class="tool-button" type="button" @click="hideSplash">{{ tr('跳过') }} {{ seconds }}</button>
-    </div>
+    <DemoFloatingControls :shows-clock="prefs.showClock" :hidden="!isHome || inSearch || drawerOpen || splash" @navigate="navigate" />
+    <DemoSplash v-if="splash" @finish="splash = false" />
   </div>
 </template>

@@ -160,7 +160,7 @@ function navAction(action) {
             <div v-if="richTitle">
               <span class="nav-accent">合理</span><span>布局 · </span><span class="nav-highlight">富文本</span>
             </div>
-            <span v-else>系统导航栏 Demo</span>
+            <span v-else>网页导航栏</span>
             <div v-if="twoLineTitle" class="nav-subtitle">
               <span v-if="richTitle" class="nav-accent">Jobs · </span><span>双行标题</span>
             </div>

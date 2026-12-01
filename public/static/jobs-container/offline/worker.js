@@ -1,5 +1,6 @@
 const scope = self.registration.scope;
-const cacheName = 'jobs-uni-container-offline-v1:' + scope;
+const cacheName = 'jobs-vue-container-offline-v2:' + scope;
+const oldCacheName = 'jobs-uni-container-offline-v1:' + scope;
 const resources = ['index.html', 'note.txt'].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
@@ -11,7 +12,10 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async () => {
+    await caches.delete(oldCacheName);
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {

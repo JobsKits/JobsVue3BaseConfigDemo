@@ -1,6 +1,6 @@
 <script setup>
 import { browser } from '@jobs-vue/shell/browser';
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { compressString, decompressString } from './textArchive.js';
 const props = defineProps({ id: { type: String, required: true } });
 const output = ref('');
@@ -52,8 +52,8 @@ const sampleText = '财神到，四季发财！！！！';
 const clipboard = ref('');
 function copy(value) {
     const request = ++revision;
-    if (typeof browser.setClipboardData !== 'function') {
-        error.value = '当前宿主未提供剪贴板 API，可长按文本手动复制。';
+    if (!navigator.clipboard?.writeText) {
+        error.value = '当前浏览器上下文无法写入剪贴板，请手动复制。';
         return;
     }
     browser.setClipboardData({
@@ -66,8 +66,8 @@ function copy(value) {
 }
 function paste() {
     const request = ++revision;
-    if (typeof browser.getClipboardData !== 'function') {
-        error.value = '当前宿主未提供读取剪贴板 API，可在下方手动粘贴。';
+    if (!navigator.clipboard?.readText) {
+        error.value = '当前浏览器上下文无法读取剪贴板，请手动粘贴。';
         return;
     }
     browser.getClipboardData({
@@ -82,18 +82,10 @@ function paste() {
     });
 }
 const ranges = [
-    ['JobsBaseRandomNoContainBorderValue(20)', 0, 20, false],
-    ['JobsBaseRandomContainBorderValue(30)', 0, 30, true],
-    ['JobsBaseRandomOffsetValueWithNoContainBorderValue(4, 9)', 4, 9, false],
-    ['JobsBaseRandomOffsetValueWithContainBorderValue(4, 9)', 4, 9, true],
-    ['JobsRandomNumber(2, 9)', 2, 9, true],
-    ['JobsRandomXY(3, 7)', 3, 7, true],
-    ['JobsRandom0_100()', 0, 100, false],
-    ['JobsRandom0__100()', 0, 100, true],
-    ['JobsRandom100_200()', 100, 200, false],
-    ['JobsRandom100__200()', 100, 200, true],
+    [0, 20, false], [0, 30, true], [4, 9, false], [4, 9, true], [2, 9, true],
+    [3, 7, true], [0, 100, false], [0, 100, true], [100, 200, false], [100, 200, true],
 ];
-const roll = ([, low, high, inclusive]) => low + Math.floor(Math.random() * (high - low + Number(inclusive)));
+const roll = ([low, high, inclusive]) => low + Math.floor(Math.random() * (high - low + Number(inclusive)));
 const numbers = ref(ranges.map(roll));
 const dirty = { id: '42', name: 777, vip: 'true', score: '3.14', createdAt: '2024-08-20 10:00:00', homepage: '', avatarURL: 'https://example.com/avatar.png' };
 const clean = { id: 42, name: 'Jobs', vip: true, score: 3.14, createdAt: 1724148000, homepage: 'https://example.com', avatarURL: null };
@@ -214,27 +206,102 @@ function startSnowflake() {
     tick = setTimeout(next, 0);
 }
 const photos = ref([]);
-function choosePhoto(source) {
-    const request = ++revision;
+const picker = ref();
+const video = ref();
+const cameraBusy = ref(false);
+const cameraOpen = ref(false);
+const cameraReady = ref(false);
+const cameraAvailable = isSecureContext && Boolean(navigator.mediaDevices?.getUserMedia);
+const filter = ref('none');
+let stream;
+let cameraRevision = 0;
+
+function addPhotos(files) {
+    const paths = files.map(file => URL.createObjectURL(file));
+    const combined = [...paths, ...photos.value];
+    combined.slice(12).forEach(path => URL.revokeObjectURL(path));
+    photos.value = combined.slice(0, 12);
     error.value = '';
-    browser.chooseImage({
-        count: source === 'camera' ? 1 : 6,
-        sizeType: ['original', 'compressed'],
-        sourceType: [source],
-        success(result) {
-            if (!active(request))
-                return;
-            const selected = Array.isArray(result.tempFilePaths) ? result.tempFilePaths : [result.tempFilePaths];
-            photos.value = Array.from(new Set([...selected, ...photos.value])).slice(0, 12);
-        },
-        fail(reason) {
-            if (active(request) && !/cancel/i.test(describe(reason)))
-                error.value = describe(reason);
-        },
-    });
 }
+
+function selectFiles(event) {
+    const files = Array.from(event.target.files ?? []).filter(file => file.type.startsWith('image/')).slice(0, 6);
+    event.target.value = '';
+    if (files.length) addPhotos(files);
+}
+
+function closeCamera() {
+    cameraRevision += 1;
+    stream?.getTracks().forEach(track => track.stop());
+    stream = undefined;
+    cameraOpen.value = false;
+    cameraReady.value = false;
+    cameraBusy.value = false;
+}
+
+async function openCamera() {
+    if (!cameraAvailable || cameraBusy.value || cameraOpen.value) return;
+    const request = ++cameraRevision;
+    cameraBusy.value = true;
+    error.value = '';
+    try {
+        const captured = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        if (disposed || request !== cameraRevision) {
+            captured.getTracks().forEach(track => track.stop());
+            return;
+        }
+        stream = captured;
+        cameraOpen.value = true;
+        await nextTick();
+        if (video.value && request === cameraRevision) video.value.srcObject = captured;
+    }
+    catch (reason) {
+        if (request === cameraRevision) error.value = describe(reason);
+    }
+    finally {
+        if (request === cameraRevision) cameraBusy.value = false;
+    }
+}
+
+function takePhoto() {
+    const current = video.value;
+    if (!current?.videoWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = current.videoWidth;
+    canvas.height = current.videoHeight;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.drawImage(current, 0, 0);
+    const request = cameraRevision;
+    canvas.toBlob(image => {
+        if (request !== cameraRevision || disposed) return;
+        if (!image) {
+            error.value = '无法生成照片，请重试。';
+            return;
+        }
+        addPhotos([image]);
+        closeCamera();
+    }, 'image/jpeg', 0.9);
+}
+
+function clearPhotos() {
+    photos.value.forEach(path => URL.revokeObjectURL(path));
+    photos.value = [];
+}
+
 function viewPhoto(current) {
-    browser.previewImage({ urls: photos.value, current });
+    const image = document.createElement('img');
+    image.src = current;
+    image.alt = '照片预览';
+    image.style.maxWidth = '100%';
+    image.style.maxHeight = '65dvh';
+    image.style.filter = filter.value;
+    browser.showModal({
+        title: '照片预览',
+        content: image,
+        showCancel: false,
+        confirmText: '关闭',
+    });
 }
 const address = ref('https://www.apple.com/');
 const urlSupported = computed(() => /^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/.test(address.value.trim()));
@@ -255,11 +322,15 @@ function openAddress() {
 watch(() => props.id, () => {
     ++revision;
     stopSnowflake();
+    closeCamera();
+    clearPhotos();
     show('');
 });
 onUnmounted(() => {
     disposed = true;
     stopSnowflake();
+    closeCamera();
+    clearPhotos();
 });
 </script>
 
@@ -283,9 +354,10 @@ onUnmounted(() => {
     </template>
 
     <template v-else-if="id === 'JobsClipboardCueDemoVC'">
+      <span class="lab-caption">Clipboard API 由浏览器授权。可使用系统的复制和粘贴操作。</span>
       <div class="lab-card tool-fields">
         <span class="lab-caption">复制示例</span>
-        <span selectable>{{ sampleText }}</span>
+        <span>{{ sampleText }}</span>
         <button @click="copy(sampleText)" v-longpress="() => { copy(sampleText) }">复制示例</button>
       </div>
       <div class="lab-card tool-fields">
@@ -296,12 +368,12 @@ onUnmounted(() => {
     </template>
 
     <template v-else-if="id === 'JobsRandomNumberDemoVC'">
+      <span class="lab-caption">Math.random() · 普通随机数，适合教学与界面演示。</span>
       <button @click="numbers = ranges.map(roll)">重新生成随机数</button>
-      <button v-for="(range, index) in ranges" :key="range[0]" class="secondary random-row"
-        :aria-label="range[0] + '，重新生成该随机数'" @click="numbers[index] = roll(range)">
+      <button v-for="([min, max, inclusive], index) in ranges" :key="index" class="secondary random-row"
+        :aria-label="`${min} 至 ${max}，重新生成该随机数`" @click="numbers[index] = roll(ranges[index])">
         <div class="random-label">
-          <span>{{ range[0] }}</span>
-          <span class="lab-caption">{{ range[1] }} ≤ n {{ range[3] ? '≤' : '<' }} {{ range[2] }}</span>
+          <span>{{ min }} ≤ n {{ inclusive ? '≤' : '<' }} {{ max }}</span>
         </div>
         <span>{{ numbers[index] }}</span>
       </button>
@@ -333,17 +405,38 @@ onUnmounted(() => {
     </template>
 
     <template v-else-if="id === 'PhotoAlbumDemoVC'">
+      <input ref="picker" type="file" accept="image/*" multiple hidden @change="selectFiles" />
       <div class="lab-row">
-        <button @click="choosePhoto('camera')">拍照</button>
-        <button class="secondary" @click="choosePhoto('album')">从相册选择</button>
-        <button class="secondary" :disabled="!photos.length" @click="photos = []">清空列表</button>
+        <button @click="picker?.click()">选择本地图片</button>
+        <button class="secondary" :disabled="!cameraAvailable || cameraBusy || cameraOpen" @click="openCamera">{{ cameraBusy ? '等待相机权限…' : '打开相机' }}</button>
+        <button class="secondary" :disabled="!photos.length" @click="clearPhotos">清空列表</button>
+      </div>
+      <span class="lab-caption">{{ cameraAvailable ? '相机需由浏览器授权。照片仅保存在当前页面。' : '此浏览器上下文无法访问相机。可选择本地图片。' }}</span>
+      <div v-if="cameraOpen" class="lab-card tool-fields">
+        <video ref="video" autoplay playsinline muted aria-label="实时相机画面" @loadeddata="cameraReady = true" />
+        <div class="lab-row">
+          <button :disabled="!cameraReady" @click="takePhoto">拍照</button>
+          <button class="secondary" @click="closeCamera">关闭相机</button>
+        </div>
       </div>
       <div class="lab-card">
         <span class="lab-headline">照片预览</span>
-        <span v-if="!photos.length" class="lab-caption">暂无照片，请拍照或从相册选择。</span>
-        <div v-else class="photo-grid">
-          <img v-for="photo in photos" :key="photo" :src="photo" @click="viewPhoto(photo)" />
-        </div>
+        <span v-if="!photos.length" class="lab-caption">暂无照片，请选择本地图片或使用相机。</span>
+        <template v-else>
+          <label class="tool-fields">CSS 滤镜
+            <select v-model="filter">
+              <option value="none">原图</option>
+              <option value="grayscale(1)">黑白</option>
+              <option value="sepia(.8)">暖色</option>
+              <option value="contrast(1.3)">高对比</option>
+            </select>
+          </label>
+          <div class="photo-grid">
+            <button v-for="(photo, index) in photos" :key="photo" type="button" class="secondary" :aria-label="'预览图片 ' + (index + 1)" @click="viewPhoto(photo)">
+              <img :src="photo" alt="" :style="{ filter }" />
+            </button>
+          </div>
+        </template>
       </div>
     </template>
 
@@ -370,6 +463,8 @@ onUnmounted(() => {
 .tool-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .random-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--border, #dadde4); text-align: left; overflow-wrap: anywhere; }
 .random-label { flex: 1; min-width: 0; }
-.photo-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-.photo-grid img { width: 92px; height: 92px; border-radius: 8px; }
+.photo-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.photo-grid button { display: block; flex: 0 0 92px; padding: 0; min-height: 0; overflow: hidden; }
+.photo-grid img { display: block; width: 92px; height: 92px; object-fit: cover; }
+.tool-fields video { width: 100%; max-height: 360px; background: black; }
 </style>

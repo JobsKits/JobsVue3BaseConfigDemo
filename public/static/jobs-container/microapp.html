@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>教学微应用</title>
+<title>教学 iframe</title>
 <style>
   :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
   body { margin: 14px; }
@@ -11,15 +11,15 @@
   input, button { box-sizing: border-box; min-height: 42px; padding: 8px 10px; font: inherit; }
   output { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
-<h1>教学微应用</h1>
+<h1>教学 iframe</h1>
 <div class="fields">
   <label for="draft">微应用草稿</label>
   <input id="draft" value="来自微应用的草稿" maxlength="1024">
   <button id="save" type="button">保存草稿</button>
-  <output aria-live="polite">等待宿主调用</output>
+  <output aria-live="polite">等待主页面消息</output>
 </div>
 <script>
-  const protocol = 'JobsUniMicroApp.v1';
+  const protocol = 'JobsVueMicroApp.v1';
   const host = new URL(location.href).searchParams.get('host');
   const draft = document.querySelector('#draft');
   const output = document.querySelector('output');
@@ -40,4 +40,5 @@
     if (message.kind === 'invoke') request(message.action, message.payload);
     if (message.kind === 'result') output.textContent = message.message;
   });
+  if (host && parent !== window) parent.postMessage({ protocol, kind: 'ready' }, host);
 </script>

@@ -22,6 +22,22 @@ export const themes = [
   ['dark', '◑', '黑夜'],
 ];
 
+export const splashContents = [
+  ['localImage', '本地图片'],
+  ['localGIF', '本地 GIF'],
+  ['remoteImage', '远程图片'],
+  ['localVideo', '本地视频'],
+  ['remoteVideo', '远程视频'],
+];
+
+export const listTextModes = [
+  ['normal', '一般模式'],
+  ['tailTruncation', '省略号模式'],
+  ['scaleToFit', '缩小字体模式'],
+  ['continuous', '连续跑马灯'],
+  ['pingPong', '左右来回滚动'],
+];
+
 const storageKey = 'jobs.vue.preferences.v1';
 const defaults = {
   theme: 'system',
@@ -30,6 +46,11 @@ const defaults = {
   showClock: true,
   collapseOnReturn: true,
   returnToTop: true,
+  drawerContentMode: 'following',
+  usesTabBarEntry: false,
+  showDeinitTips: true,
+  splashContent: 'localImage',
+  listTextMode: 'continuous',
   pinned: [],
   recent: [],
   history: [],
@@ -41,7 +62,7 @@ export function restorePreferences(storage) {
   try {
     const raw = JSON.parse(storage?.getItem(storageKey) ?? 'null');
     if (!raw || typeof raw !== 'object') return restored;
-    for (const key of ['showSplash', 'showClock', 'collapseOnReturn', 'returnToTop']) {
+    for (const key of ['showSplash', 'showClock', 'collapseOnReturn', 'returnToTop', 'usesTabBarEntry', 'showDeinitTips']) {
       if (typeof raw[key] === 'boolean') restored[key] = raw[key];
     }
     for (const key of ['pinned', 'recent', 'history', 'order']) {
@@ -49,6 +70,9 @@ export function restorePreferences(storage) {
     }
     if (themes.some(([id]) => raw.theme === id)) restored.theme = raw.theme;
     if (languages.some(([id]) => raw.language === id)) restored.language = raw.language;
+    if (['following', 'fixed'].includes(raw.drawerContentMode)) restored.drawerContentMode = raw.drawerContentMode;
+    if (splashContents.some(([id]) => raw.splashContent === id)) restored.splashContent = raw.splashContent;
+    if (listTextModes.some(([id]) => raw.listTextMode === id)) restored.listTextMode = raw.listTextMode;
   } catch {
     // The browser may block storage access or contain an older invalid value.
   }
@@ -102,12 +126,12 @@ export function setPreference(key, value) {
 }
 
 export function rememberVisit(id) {
-  setPreference('recent', [id, ...prefs.recent.filter((entry) => entry !== id)].slice(0, 25));
+  setPreference('recent', [id, ...prefs.recent.filter((entry) => entry !== id)].slice(0, 30));
 }
 
 export function rememberSearch(value) {
   const term = value.trim();
-  if (term) setPreference('history', [term, ...prefs.history.filter((item) => item !== term)].slice(0, 16));
+  if (term) setPreference('history', [term, ...prefs.history.filter((item) => item !== term)].slice(0, 20));
 }
 
 export function tr(key) {

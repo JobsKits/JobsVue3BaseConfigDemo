@@ -1030,6 +1030,14 @@ export const catalog = [
                 source: `${demoSources}Demo@其他/Demo@UITableView.swift`,
             },
             {
+                id: "JobsContactIndexDemoVC",
+                title: "联系人字母索引",
+                subtitle: "JobsContactIndexDemoVC",
+                swiftType: "JobsContactIndexDemoVC",
+                icon: "person.crop.rectangle",
+                source: `${demoSources}Demo@联系人字母索引/JobsContactIndexDemoVC.swift`,
+            },
+            {
                 id: "UITableViewCellCornerDemoVC",
                 title: "🗄️ UITableView设置圆角和边距",
                 subtitle: "UITableViewCellCornerDemoVC",
@@ -1334,7 +1342,7 @@ export const catalog = [
                     },
                     {
                         id: "HomeLinkageDemoListVC.linkageMenu",
-                        title: "🧭 首页联动切换子页面@Pod",
+                        title: "🧭 首页联动切换子页面 @Pod",
                         subtitle: "",
                         swiftType: "JobsSwiftLinkageMenuViewDemoVC",
                         icon: "sidebar.left",

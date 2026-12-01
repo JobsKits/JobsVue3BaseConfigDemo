@@ -32,7 +32,12 @@
     "进阶系统消息页面": "進階系統訊息頁面",
     "网格": "網格",
     "列表": "列表",
-    "多选": "多選"
+    "多选": "多選",
+    "侧轨布局": "側軌版面",
+    "卡片布局": "卡片版面",
+    "使用示例账号和密码，离开页面后清除。": "使用範例帳號和密碼，離開頁面後清除。",
+    "间距：紧凑": "間距：緊湊",
+    "间距：标准": "間距：標準"
   },
   "bo": {
     "下拉刷新": "མར་འཐེན་ནས་གསར་སྒྱུར།",
@@ -68,7 +73,12 @@
     "进阶系统消息页面": "མ་ལག་འཕྲིན་ཐུང་རྒྱས་པ།",
     "网格": "དྲ་མིག",
     "列表": "ཐོ་གཞུང་།",
-    "多选": "མང་པོ་འདེམས།"
+    "多选": "མང་པོ་འདེམས།",
+    "侧轨布局": "ཟུར་གྱི་བཀོད་པ།",
+    "卡片布局": "བྱང་བུའི་བཀོད་པ།",
+    "使用示例账号和密码，离开页面后清除。": "དཔེ་མཚོན་གྱི་རྩིས་ཐོ་དང་གསང་ཚིག་སྤྱོད། ཤོག་ངོས་ནས་ཐོན་པའི་རྗེས་སུ་སུབ་རྒྱུ་ཡིན།",
+    "间距：紧凑": "བར་ཐག དམ་པོ།",
+    "间距：标准": "བར་ཐག ཚད་ལྡན།"
   },
   "en": {
     "下拉刷新": "Pull down to refresh",
@@ -114,7 +124,12 @@
     "进阶系统消息页面": "Advanced system messages",
     "网格": "Grid",
     "列表": "List",
-    "多选": "Multiple selection"
+    "多选": "Multiple selection",
+    "侧轨布局": "Side rail layout",
+    "卡片布局": "Card layout",
+    "使用示例账号和密码，离开页面后清除。": "Use sample credentials. They are cleared when you leave this page.",
+    "间距：紧凑": "Spacing: Compact",
+    "间距：标准": "Spacing: Standard"
   },
   "ja": {
     "下拉刷新": "下へ引いて更新",
@@ -149,7 +164,12 @@
     "进阶系统消息页面": "詳細なシステムメッセージ",
     "网格": "グリッド",
     "列表": "リスト",
-    "多选": "複数選択"
+    "多选": "複数選択",
+    "侧轨布局": "サイドレール配置",
+    "卡片布局": "カード配置",
+    "使用示例账号和密码，离开页面后清除。": "サンプルのアカウントとパスワードを使用してください。ページを離れると消去されます。",
+    "间距：紧凑": "間隔：コンパクト",
+    "间距：标准": "間隔：標準"
   },
   "fr": {
     "下拉刷新": "Tirer vers le bas pour actualiser",
@@ -185,7 +205,12 @@
     "进阶系统消息页面": "Messages système avancés",
     "网格": "Grille",
     "列表": "Liste",
-    "多选": "Sélection multiple"
+    "多选": "Sélection multiple",
+    "侧轨布局": "Disposition avec rail latéral",
+    "卡片布局": "Disposition en cartes",
+    "使用示例账号和密码，离开页面后清除。": "Utilisez des identifiants de démonstration. Ils sont effacés lorsque vous quittez la page.",
+    "间距：紧凑": "Espacement : compact",
+    "间距：标准": "Espacement : standard"
   },
   "es": {
     "下拉刷新": "Tira hacia abajo para actualizar",
@@ -221,7 +246,12 @@
     "进阶系统消息页面": "Mensajes avanzados del sistema",
     "网格": "Cuadrícula",
     "列表": "Lista",
-    "多选": "Selección múltiple"
+    "多选": "Selección múltiple",
+    "侧轨布局": "Diseño con barra lateral",
+    "卡片布局": "Diseño de tarjetas",
+    "使用示例账号和密码，离开页面后清除。": "Usa credenciales de ejemplo. Se borran al salir de la página.",
+    "间距：紧凑": "Espaciado: compacto",
+    "间距：标准": "Espaciado: estándar"
   },
   "de": {
     "下拉刷新": "Zum Aktualisieren nach unten ziehen",
@@ -257,7 +287,12 @@
     "进阶系统消息页面": "Erweiterte Systemnachrichten",
     "网格": "Raster",
     "列表": "Liste",
-    "多选": "Mehrfachauswahl"
+    "多选": "Mehrfachauswahl",
+    "侧轨布局": "Layout mit Seitenleiste",
+    "卡片布局": "Kartenlayout",
+    "使用示例账号和密码，离开页面后清除。": "Verwenden Sie Beispieldaten für die Anmeldung. Sie werden beim Verlassen der Seite gelöscht.",
+    "间距：紧凑": "Abstand: kompakt",
+    "间距：标准": "Abstand: Standard"
   },
   "ru": {
     "下拉刷新": "Потяните вниз для обновления",
@@ -293,7 +328,12 @@
     "进阶系统消息页面": "Расширенные системные сообщения",
     "网格": "Сетка",
     "列表": "Список",
-    "多选": "Множественный выбор"
+    "多选": "Множественный выбор",
+    "侧轨布局": "Макет с боковой панелью",
+    "卡片布局": "Макет с карточками",
+    "使用示例账号和密码，离开页面后清除。": "Используйте тестовые учётные данные. Они удаляются при выходе со страницы.",
+    "间距：紧凑": "Плотность: компактная",
+    "间距：标准": "Плотность: стандартная"
   },
   "ko": {
     "下拉刷新": "아래로 당겨 새로 고침",
@@ -329,7 +369,12 @@
     "进阶系统消息页面": "고급 시스템 메시지",
     "网格": "격자",
     "列表": "목록",
-    "多选": "다중 선택"
+    "多选": "다중 선택",
+    "侧轨布局": "사이드 레일 레이아웃",
+    "卡片布局": "카드 레이아웃",
+    "使用示例账号和密码，离开页面后清除。": "예시 계정과 비밀번호를 사용하세요. 페이지를 떠나면 삭제됩니다.",
+    "间距：紧凑": "간격: 촘촘하게",
+    "间距：标准": "간격: 표준"
   },
   "tl": {
     "下拉刷新": "Hilahin pababa para i-refresh",
@@ -365,6 +410,11 @@
     "进阶系统消息页面": "Advanced na mga mensahe ng system",
     "网格": "Grid",
     "列表": "Listahan",
-    "多选": "Maramihang pagpili"
+    "多选": "Maramihang pagpili",
+    "侧轨布局": "Layout na may side rail",
+    "卡片布局": "Layout na mga card",
+    "使用示例账号和密码，离开页面后清除。": "Gumamit ng halimbawang account at password. Mabubura ang mga ito kapag umalis ka sa pahina.",
+    "间距：紧凑": "Agwat: Siksik",
+    "间距：标准": "Agwat: Karaniwan"
   }
 }
