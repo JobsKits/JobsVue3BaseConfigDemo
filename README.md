@@ -15,6 +15,14 @@ npm run dev
 
 在项目目录上右键选择「从终端运行项目」，或直接执行 `npm run dev`。开发服务就绪后，Vite 会自动在浏览器中打开本次实际监听的 URL。终端保留运行日志，按 `Ctrl+C` 停止服务。
 
+### <span id="websocket-chat">WebSocket 局域网互聊与巡检</span>
+
+先运行 [websocket_chat](<../JobsBaseConfig@JobsSwiftBaseConfigDemo/tools/【MacOS】websocket_chat.command/README.md>)，再打开网页。在首页搜索 `JobsWebSocketDemoVC` 打开「WebSocket 双向通信」。HTTP 页面会用当前网页主机名和端口 `8765` 填好聊天地址。聊天服务在另一台电脑或使用其他端口时，填写终端打印的地址。点「连接」后在页面和终端双向发送文本。离开页面会关闭当前连接，会话记录保留在当前页面内存。HTTPS 页面须使用 `wss://` 服务。
+
+其他设备访问网页时，从工程目录运行 `npm run dev -- --host 0.0.0.0`，再用同一局域网内的设备打开开发终端显示的 Network 地址。网页开发服务与聊天服务各自运行。
+
+已安装 Google Chrome 和 Dart 时，执行 `npm run automation` 启动网页、打开正常路由，并通过真实 `websocket_chat` 双向收发、主动断开和采集截图。步骤记录、浏览器异常、截图及子进程日志写到 `build/Automation/` 下本次运行目录。单独检出时用 `JOBS_WEBSOCKET_CHAT_TOOL` 指定 Dart 脚本路径。 [巡检脚本](./Tools/browser-inspection.mjs)
+
 ## 二、工程结构
 
 | 位置 | 职责 |
@@ -39,3 +47,5 @@ npm run preview
 ~~~
 
 生产文件位于 `dist/`，可部署到静态 HTTP 服务的子目录。路由可直接访问，如 `#demo/JobsCountdownDemoVC`。父仓 GitHub Actions 执行安装钩子、测试、生产编译和制品检查。 [Web Demo workflow](../.github/workflows/web-demo-build.yml)
+
+单独推送此子仓至 GitHub 的 `main`、向 `main` 提交 PR 或手动运行时，子仓 CI 会安装、执行 Node 测试并归档生产网页与构建日志。 [子仓工作流](./.github/workflows/ci.yml)

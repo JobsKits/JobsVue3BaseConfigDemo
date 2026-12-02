@@ -246,13 +246,14 @@ function saveDownload() {
     link.remove();
 }
 const socketState = ref('空闲');
-const address = ref('');
+const localAddress = globalThis.location?.protocol === 'http:' ? `ws://${globalThis.location.hostname}:8765/` : '';
+const address = ref(localAddress);
 const draft = ref('Hello WebSocket');
 const lines = ref([]);
 let serial = 0;
 let socket;
 let socketTimer;
-const effectiveEndpoint = computed(() => address.value.trim());
+const effectiveEndpoint = computed(() => address.value.trim() || localAddress);
 const socketNotice = computed(() => {
     try {
         const target = new URL(effectiveEndpoint.value);
@@ -384,23 +385,25 @@ onUnmounted(() => {
     <template v-if="id === 'JobsWebSocketDemoVC'">
       <div class="lab-card field-stack">
         <label class="field-stack"><span class="lab-caption">WebSocket 地址</span>
-          <input v-model="address" :disabled="socketState === '连接中' || socketState === '已连接'" :placeholder="secureTransportRequired ? 'wss://example.com/socket' : 'ws://localhost:8765/'" autocomplete="off" />
+          <input v-model="address" data-testid="chat-address" :disabled="socketState === '连接中' || socketState === '已连接'" :placeholder="secureTransportRequired ? 'wss://example.com/socket' : 'ws://localhost:8765/'" autocomplete="off" />
         </label>
-        <span class="lab-caption">请输入正在运行且接受当前网页来源的 WebSocket 服务地址。</span>
+        <span class="lab-caption">先启动 websocket_chat。如果服务在另一台设备或用了不同端口，填写终端显示的局域网地址。</span>
         <label class="field-stack"><span class="lab-caption">发送内容</span>
-          <input v-model="draft" :maxlength="2000" enterkeyhint="send" @keydown.enter.prevent="sendSocket" />
+          <input v-model="draft" data-testid="chat-draft" :maxlength="2000" enterkeyhint="send" @keydown.enter.prevent="sendSocket" />
         </label>
       </div>
       <span v-if="socketNotice" class="lab-caption lab-error">{{ socketNotice }}</span>
       <div class="lab-row">
-        <button :disabled="!!socketNotice || socketState === '连接中' || socketState === '已连接'" @click="connectSocket">连接</button>
-        <button class="secondary" :disabled="socketState !== '连接中' && socketState !== '已连接'" @click="closeSocket('已断开'); log('主动断开')">断开</button>
-        <button :disabled="socketState !== '已连接' || !draft.trim()" @click="sendSocket">发送</button>
+        <button data-testid="chat-connect" :disabled="!!socketNotice || socketState === '连接中' || socketState === '已连接'" @click="connectSocket">连接</button>
+        <button data-testid="chat-disconnect" class="secondary" :disabled="socketState !== '连接中' && socketState !== '已连接'" @click="closeSocket('已断开'); log('主动断开')">断开</button>
+        <button data-testid="chat-send" :disabled="socketState !== '已连接' || !draft.trim()" @click="sendSocket">发送</button>
       </div>
       <div class="lab-card">
-        <span class="lab-headline">状态 · {{ socketState }}</span>
+        <span class="lab-headline" role="status" data-testid="chat-status">状态 · {{ socketState }}</span>
         <span v-if="!lines.length" class="lab-caption">尚无消息</span>
-        <span v-for="line in lines" :key="line.id" class="lab-output log-line">{{ line.value }}</span>
+        <div role="log" data-testid="chat-feed">
+          <span v-for="line in lines" :key="line.id" class="lab-output log-line">{{ line.value }}</span>
+        </div>
       </div>
     </template>
 

@@ -10,7 +10,8 @@
     "test": "node --test Tests",
     "build": "vite build",
     "preview": "vite preview",
-    "postinstall": "node Tools/Postinstall/postinstall.mjs"
+    "postinstall": "node Tools/Postinstall/postinstall.mjs",
+    "automation": "node Tools/browser-inspection.mjs vue3"
   },
   "dependencies": {
     "@jobs-vue/advanced-list": "1.0.0",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.11",
+    "playwright": "1.65.1",
     "vite": "8.4.0"
   }
 }

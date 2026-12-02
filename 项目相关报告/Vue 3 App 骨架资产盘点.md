@@ -25,7 +25,7 @@
 - 「下拉头像为轮播图」由当前头像进入，触控下拉或方向键展开。点按头像滑出相册与照相同组菜单，取消独立且红底白字。相册接收图片或视频，浏览器支持时调用相机。HTML Video 默认静音，右上可切换，加载和缓冲显示中央转圈。离页释放所选文件，后台停止播放。[轮播](../JobsByVuePackages/Demos/src/AvatarCarousel.vue) · [菜单包](../JobsByVuePackages/MediaSourceSheet/README.md)
 - 「消息」进入后显示一般站内信和进阶系统消息两行。一般站内信在紧凑区域保留读消息、已读、排序和加载。进阶系统消息以模态弹窗复用列表库，提供网格、批量勾选、红底删除确认、左滑及长按置顶。演示数据保留在当前消息页，弹窗关闭时释放选中和手势状态。 [入口](../JobsByVuePackages/Demos/src/SocialLab.vue) · [列表包](../JobsByVuePackages/AdvancedList/README.md)
 - Canvas 演示二维码、Code128 和手写笔迹。手写输入使用 Pointer Events。日期与滑块使用原生浏览器表单，确认用 HTML 对话框，部分触控 Demo 另提供键盘或鼠标入口。
-- 网络页区分本地模拟和真实 Fetch。真实请求支持自定义回显服务、串并行请求、取消、测试图片上传和下载。跨域 HTTP 由服务端允许当前来源，HTTPS 页面需使用相容的安全地址。WebSocket 使用显式输入的服务地址。CONNECT 与 TRACE 移出运行目录，旧链接展示限制。 [网络实验](../JobsByVuePackages/Demos/src/NetworkLab.vue) · [Fetch 规范](https://fetch.spec.whatwg.org/#forbidden-method)
+- 网络页区分本地模拟和真实 Fetch。真实请求支持自定义回显服务、串并行请求、取消、测试图片上传和下载。跨域 HTTP 由服务端允许当前来源。WebSocket 互聊在 HTTP 页面默认使用网页主机名和 `8765`，也可填写终端给出的地址。HTTPS 页面须使用 WSS。消息留在当前页面，离开时关闭连接。CONNECT 与 TRACE 移出运行目录，旧链接展示限制。 [网络实验](../JobsByVuePackages/Demos/src/NetworkLab.vue) · [Fetch 规范](https://fetch.spec.whatwg.org/#forbidden-method)
 - 容器实验用 `window.postMessage` 演示页面与 iframe 双向消息，浏览器内帐号和命名空间为本地教学数据。PWA 以 Service Worker 和 Cache Storage 实际运行离线页面，安全上下文下可注册及清理自己的缓存和 Worker。 [容器实验](../JobsByVuePackages/Demos/src/ContainerLab.vue) · [网页消息标准](https://html.spec.whatwg.org/multipage/web-messaging.html#web-messaging)
 - 图片工具使用 File API 与 CSS 滤镜，剪贴板依赖浏览器授权和安全上下文。消息、评论、发帖和登录入口按本地演示标注。 [工具](../JobsByVuePackages/Demos/src/ToolsLab.vue) · [业务页面](../JobsByVuePackages/Demos/src/BusinessLab.vue)
 - iOS SDK 专属入口和暂缺浏览器实现的实验记录在对照表，已知旧地址显示实际边界。浏览器开屏通过点按打开新标签页，设备摇动、系统配对和原生崩溃文件属于 iOS 侧体验。部分深层演示文案仍保留中文。
@@ -39,6 +39,7 @@
 | 2026-11-30 Web 能力复查 | Chromium 使用静态子目录加载 83 个 Demo、2 个子目录、36 条兼容跳转和 49 个退役入口，均无未捕获页面异常。实测新版目录、搜索、旧置顶与最近使用去重，以及网页诊断。独立中文路径源码副本通过 npm ci、安装钩子、7 项测试及生产构建。 |
 | IndexedDB | Chromium 441×899 和 macOS WKWebView 390×844 实测事务增改删、名称索引、旧数据一次性迁移和重新进入恢复。Chromium 补验拒绝访问后重试、退出关闭连接和跨标签页更新冲突。320px 页面未见横向溢出。 |
 | 网络、容器与工具 | Chromium 生产子目录实测本地回环服务器上的七种 Fetch 方法、串并行、取消、上传下载、WebSocket 文本与二进制；同时验证 iframe、离线 Worker、文件滤镜、合成相机和隔离授权剪贴板。实测日志、构建日志和截图位于本机 `build/BrowserRegression/WebPlatformReview/`。 |
+| WebSocket 终端互聊 | 2026-12-01 本机 Chrome 与真实 `websocket_chat` 在回环地址验证连接、双向文本、主动断开及零未捕获页面异常。截图、步骤和日志见 `build/Automation/`。同 Wi-Fi 其他实体设备待验。 [巡检](../Tools/browser-inspection.mjs) |
 | 历史 Swift 壳层对齐验证 | iOS 模拟器确认首页、设置和联系人索引画面。Chromium 在 441×899 触控视口核对导航、分组、搜索历史、置顶、排序、最近使用、世界时钟及主题恢复，抽测 320px 和 1440px 布局。设置、开屏资源及联系人触控另行实测。6 项 Node 测试及 Vite 构建通过，从静态子目录加载全部 169 条目录路由，44 条待移植入口显示登记状态。截图保存在本机 `build/BrowserRegression/SwiftParity/`。 |
 | 历史安装和构建 | 从独立源码快照使用 Node.js 26.13.1 运行安装后检查、五项 Node 测试和 Vite 生产编译，资源缺失时安装后钩子失败。制品在 `dist/`，复跑日志和摘要在本机 `build/CIRegression/`。 |
 | 右键启动 | 2026-11-30 通过已安装的 macOS 运行脚本及本机 PowerShell 运行脚本回归。占用 `5173` 后，浏览器测试回调各收到一次终端显示的 `http://localhost:5174/`，首页和入口模块均返回 HTTP 200。五项测试和 Vite 生产构建通过。Finder、Windows 资源管理器的实际菜单点击待验。 |
