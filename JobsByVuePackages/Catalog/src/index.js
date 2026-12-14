@@ -25,7 +25,18 @@ export const catalog = swiftCatalog.flatMap((group) => {
     const children = group.id === 'database'
         ? [{ id: 'IndexedDBDemo', title: 'IndexedDB', icon: 'cylinder.fill', subtitle: webEntryDetails.IndexedDBDemo?.summary }]
         : projectEntries(group.children);
-    return children.length ? [{ id: group.id, title: webGroupTitles[group.id] ?? group.title, children }] : [];
+    const projected = children.length ? [{ id: group.id, title: webGroupTitles[group.id] ?? group.title, children }] : [];
+    if (group.id === 'database') {
+        projected.push({
+            id: 'basic-navigation',
+            title: '基础功能与导航容器',
+            children: [
+                { id: 'JobsMediaGridDemoVC', title: '九宫格', icon: 'square.grid.3x3' },
+                { id: 'JobsMediaGridMomentsDemoVC', title: '朋友圈', icon: 'rectangle.stack' },
+            ],
+        });
+    }
+    return projected;
 });
 
 const byID = new Map();

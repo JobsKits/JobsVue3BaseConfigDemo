@@ -3,19 +3,20 @@ import { computed, defineAsyncComponent } from 'vue';
 import { demoRoutes } from './src/index.js';
 
 const demos = {
-  timers: defineAsyncComponent(() => import('./src/Timers.vue')),
-  timingGames: defineAsyncComponent(() => import('./src/TimingGames.vue')),
-  indexedDB: defineAsyncComponent(() => import('./src/BrowserDatabase.vue')),
-  input: defineAsyncComponent(() => import('./src/InputLabs.vue')),
-  contacts: defineAsyncComponent(() => import('./src/ContactIndex.vue')),
-  business: defineAsyncComponent(() => import('./src/BusinessLab.vue')),
-  containers: defineAsyncComponent(() => import('./src/ContainerLab.vue')),
-  network: defineAsyncComponent(() => import('./src/NetworkLab.vue')),
-  tools: defineAsyncComponent(() => import('./src/ToolsLab.vue')),
-  examples: defineAsyncComponent(() => import('./src/UtilityExamples.vue')),
-  barcode: defineAsyncComponent(() => import('./src/BarcodeDemo.vue')),
-  controls: defineAsyncComponent(() => import('./src/Controls.vue')),
-  moreControls: defineAsyncComponent(() => import('./src/MoreControls.vue')),
+  timers: defineAsyncComponent(() => import('./src/Sections/timers/Timers.vue')),
+  timingGames: defineAsyncComponent(() => import('./src/Sections/shared/TimingGames.vue')),
+  indexedDB: defineAsyncComponent(() => import('./src/Sections/database/BrowserDatabase.vue')),
+  input: defineAsyncComponent(() => import('./src/Sections/shared/InputLabs.vue')),
+  contacts: defineAsyncComponent(() => import('./src/Sections/system-ui/ContactIndex.vue')),
+  business: defineAsyncComponent(() => import('./src/Sections/shared/BusinessLab.vue')),
+  containers: defineAsyncComponent(() => import('./src/Sections/micro-apps/ContainerLab.vue')),
+  network: defineAsyncComponent(() => import('./src/Sections/networking/NetworkLab.vue')),
+  tools: defineAsyncComponent(() => import('./src/Sections/utilities/ToolsLab.vue')),
+  examples: defineAsyncComponent(() => import('./src/Sections/shared/UtilityExamples.vue')),
+  barcode: defineAsyncComponent(() => import('./src/Sections/utilities/BarcodeDemo.vue')),
+  mediaGrid: defineAsyncComponent(() => import('./src/Sections/basic-navigation/MediaGridDemo.vue')),
+  controls: defineAsyncComponent(() => import('./src/Sections/shared/Controls.vue')),
+  moreControls: defineAsyncComponent(() => import('./src/Sections/shared/MoreControls.vue')),
 };
 const props = defineProps({ entry: { type: Object, required: true } });
 const component = computed(() => demos[demoRoutes[props.entry.id]]);

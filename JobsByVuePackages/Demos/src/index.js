@@ -34,6 +34,7 @@ const byKind = {
         'JobsPostDraftDemoVC', 'LGOEditProfileDemoVC', 'JobsAppDoorDemoVC', 'MessageListDemoVC',
         'JobsSwiftCommentDemoVC', 'GKPhotoBrowserByUIKitDemoVC', 'JobsAvatarHistoryDemoVC',
     ],
+    mediaGrid: ['JobsMediaGridDemoVC', 'JobsMediaGridMomentsDemoVC'],
     controls: [
         'UITextFieldDemoVC', 'UITextViewDemoVC', 'FSPopoverDemoVC', 'UIAlertDemoVC',
         'ToastDemoVC', 'JobsSideDrawerDemoVC', 'FoldTableDemoVC', 'EmptyTableViewDemoVC', 'EmptyCollectionViewDemoVC',

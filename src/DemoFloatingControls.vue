@@ -8,7 +8,8 @@ const props = defineProps({
   showsClock: { type: Boolean, default: true },
   hidden: Boolean,
 });
-const emit = defineEmits(['navigate']);
+const emit = defineEmits(['navigate', 'hide-clock']);
+const dragDistance = 12;
 const now = ref(new Date());
 const seconds = ref(0);
 const spinning = ref(true);
@@ -34,8 +35,8 @@ function destination(target) {
   window.scrollTo({ top: target ? offset : 0, behavior });
 }
 
-function activate(action) {
-  if (ignoreClick === action) {
+function activate(action, event) {
+  if (ignoreClick === action && event?.detail !== 0) {
     ignoreClick = '';
     return;
   }
@@ -69,7 +70,7 @@ function boundClock(x, y) {
 }
 
 function startPress(event, action) {
-  if (!event.isPrimary || event.button !== 0) return;
+  if (!event.isPrimary || event.button !== 0 || pointer) return;
   ignoreClick = '';
   const box = event.currentTarget.getBoundingClientRect();
   pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, left: box.left, top: box.top, action };
@@ -86,24 +87,37 @@ function movePress(event) {
   if (event.pointerId !== pointer?.id) return;
   const dx = event.clientX - pointer.x;
   const dy = event.clientY - pointer.y;
+  pointer.moved ||= Math.hypot(dx, dy) > dragDistance;
+  if (!pointer.moved) return;
   if (clockDragging.value) clockPosition.value = boundClock(pointer.left + dx, pointer.top + dy);
-  else if (Math.hypot(dx, dy) > 12 && !charging.value) clearTimeout(pressTimer);
+  else if (!charging.value) {
+    clearTimeout(pressTimer);
+    if (pointer.action === 'clock') ignoreClick = 'clock';
+  }
 }
 
 function endPress(event) {
-  if (event && event.pointerId !== pointer?.id) return;
+  if (!pointer || (event && event.pointerId !== pointer.id)) return;
   clearTimeout(pressTimer);
-  if (clockDragging.value && clockPosition.value) {
+  const releasedHere = event?.type === 'pointerup' && !pointer.moved
+    && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) <= dragDistance;
+  if (clockDragging.value && releasedHere) {
+    emit('hide-clock');
+  } else if (clockDragging.value && pointer.moved && clockPosition.value) {
     const box = clock.value?.getBoundingClientRect();
     if (box) {
       const atLeft = box.left + box.width / 2 < window.innerWidth / 2;
       clockPosition.value = boundClock(atLeft ? 8 : window.innerWidth, box.top);
     }
   }
+  if (pointer.action === 'clock' && !releasedHere) ignoreClick = 'clock';
   pointer = undefined;
   clockDragging.value = false;
   charging.value = false;
-  if (event?.type === 'pointercancel') ignoreClick = '';
+}
+
+function cancelPress() {
+  endPress();
 }
 
 function resetBounds() {
@@ -112,6 +126,7 @@ function resetBounds() {
 
 function updateTicker() {
   clearInterval(ticker);
+  if (document.hidden) endPress();
   if (props.hidden || document.hidden) return;
   now.value = new Date();
   ticker = window.setInterval(() => {
@@ -126,11 +141,13 @@ watch(() => props.hidden, () => {
 });
 watch(() => props.showsClock, (shown) => {
   if (shown) now.value = new Date();
+  else if (pointer?.action === 'clock') endPress();
 });
 
 onMounted(() => {
   updateTicker();
   document.addEventListener('visibilitychange', updateTicker);
+  window.addEventListener('blur', cancelPress);
   window.addEventListener('resize', resetBounds);
 });
 
@@ -138,6 +155,7 @@ onBeforeUnmount(() => {
   endPress();
   clearInterval(ticker);
   document.removeEventListener('visibilitychange', updateTicker);
+  window.removeEventListener('blur', cancelPress);
   window.removeEventListener('resize', resetBounds);
   audio?.destroy();
 });
@@ -149,7 +167,7 @@ onBeforeUnmount(() => {
       :class="{ 'demo-clock-drag': clockDragging }" :aria-label="`${tr('当前时间')} ${clockText} · ${tr('世界时钟')}`"
       :style="clockPosition && { left: `${clockPosition.x}px`, top: `${clockPosition.y}px` }"
       @pointerdown="startPress($event, 'clock')" @pointermove="movePress" @pointerup="endPress" @pointercancel="endPress"
-      @contextmenu.prevent @click="activate('clock')">
+      @lostpointercapture="endPress" @contextmenu.prevent @click="activate('clock', $event)">
       <span>{{ tr('当前时间') }}</span>
       <time>{{ clockText }}</time>
     </button>

@@ -317,7 +317,7 @@ watch(searchGroups, (matches) => {
 watchEffect(() => {
   document.documentElement.dataset.theme = scheme.value;
   document.documentElement.lang = locale.value;
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', scheme.value === 'dark' ? '#15161b' : '#ffffff');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
   document.title = title.value + ' · Jobs Vue 3';
 });
 onMounted(() => {
@@ -490,7 +490,8 @@ onBeforeUnmount(() => {
         </a>
       </nav>
     </div>
-    <DemoFloatingControls :shows-clock="prefs.showClock" :hidden="!isHome || inSearch || drawerOpen || splash" @navigate="navigate" />
+    <DemoFloatingControls :shows-clock="prefs.showClock" :hidden="!isHome || inSearch || drawerOpen || splash"
+      @navigate="navigate" @hide-clock="setPreference('showClock', false)" />
     <DemoSplash v-if="splash" @finish="splash = false" />
   </div>
 </template>

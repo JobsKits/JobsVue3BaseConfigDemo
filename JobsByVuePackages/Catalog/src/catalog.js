@@ -11,7 +11,7 @@ export const catalog = [
                 subtitle: "JobsMicroApplicationDemoVC",
                 swiftType: "JobsMicroApplicationDemoVC",
                 icon: "iphone",
-                source: `${demoSources}Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift`,
+                source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift`,
             },
             {
                 id: "JobsMultiSessionDemoVC",
@@ -19,7 +19,7 @@ export const catalog = [
                 subtitle: "JobsMultiSessionDemoVC",
                 swiftType: "JobsMultiSessionDemoVC",
                 icon: "person.2",
-                source: `${demoSources}Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift`,
+                source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift`,
             },
             {
                 id: "JobsMPaaSDemoVC",
@@ -27,7 +27,7 @@ export const catalog = [
                 subtitle: "JobsMPaaSDemoVC",
                 swiftType: "JobsMPaaSDemoVC",
                 icon: "square.grid.2x2",
-                source: `${demoSources}Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift`,
+                source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift`,
             },
             {
                 id: "JobsSandboxDemoVC",
@@ -35,7 +35,7 @@ export const catalog = [
                 subtitle: "JobsSandboxDemoVC",
                 swiftType: "JobsSandboxDemoVC",
                 icon: "lock.shield",
-                source: `${demoSources}Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift`,
+                source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift`,
             },
             {
                 id: "JobsPWADemoVC",
@@ -43,7 +43,7 @@ export const catalog = [
                 subtitle: "JobsPWADemoVC",
                 swiftType: "JobsPWADemoVC",
                 icon: "safari",
-                source: `${demoSources}Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift`,
+                source: `${demoSources}Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift`,
             },
         ],
     },
@@ -57,7 +57,7 @@ export const catalog = [
                 subtitle: "JobsCoreDataDemoVC",
                 swiftType: "JobsCoreDataDemoVC",
                 icon: "cylinder.fill",
-                source: `${demoSources}Demo@CoreData/JobsCoreDataDemoVC.swift`,
+                source: `${demoSources}Section@数据库/Demo@CoreData/JobsCoreDataDemoVC.swift`,
                 section: "原生数据库",
             },
             {
@@ -66,7 +66,7 @@ export const catalog = [
                 subtitle: "FMDBDemoVC",
                 swiftType: "FMDBDemoVC",
                 icon: "cylinder",
-                source: `${demoSources}Demo@FMDB/Demo@FMDB.swift`,
+                source: `${demoSources}Section@数据库/Demo@FMDB/Demo@FMDB.swift`,
                 section: "第三方数据库",
             },
             {
@@ -75,7 +75,7 @@ export const catalog = [
                 subtitle: "JobsRealmDemoVC",
                 swiftType: "JobsRealmDemoVC",
                 icon: "cylinder.split.1x2",
-                source: `${demoSources}Demo@Realm/JobsRealmDemoVC.swift`,
+                source: `${demoSources}Section@数据库/Demo@Realm/JobsRealmDemoVC.swift`,
                 section: "第三方数据库",
             },
             {
@@ -84,7 +84,7 @@ export const catalog = [
                 subtitle: "WCDBDemoVC",
                 swiftType: "WCDBDemoVC",
                 icon: "externaldrive",
-                source: `${demoSources}Demo@WCDB/Demo@WCDB.swift`,
+                source: `${demoSources}Section@数据库/Demo@WCDB/Demo@WCDB.swift`,
                 section: "第三方数据库",
             },
             {
@@ -93,7 +93,7 @@ export const catalog = [
                 subtitle: "ObjectBoxDemoVC",
                 swiftType: "ObjectBoxDemoVC",
                 icon: "shippingbox",
-                source: `${demoSources}Demo@ObjectBox/ObjectBoxDemoVC.swift`,
+                source: `${demoSources}Section@数据库/Demo@ObjectBox/ObjectBoxDemoVC.swift`,
                 section: "第三方数据库",
             },
         ],
@@ -108,7 +108,7 @@ export const catalog = [
                 subtitle: "JobsAppJumpDemoVC",
                 swiftType: "JobsAppJumpDemoVC",
                 icon: "arrow.up.right.square",
-                source: `${demoSources}Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift`,
             },
             {
                 id: "JobsRustOCRDemoVC",
@@ -116,7 +116,7 @@ export const catalog = [
                 subtitle: "JobsRustOCRDemoVC",
                 swiftType: "JobsRustOCRDemoVC",
                 icon: "doc.text.viewfinder",
-                source: `${demoSources}Demo@RustOCR/JobsRustOCRDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift`,
             },
             {
                 id: "JobsARKitDemoVC",
@@ -124,7 +124,7 @@ export const catalog = [
                 subtitle: "JobsARKitDemoVC",
                 swiftType: "JobsARKitDemoVC",
                 icon: "arkit",
-                source: `${demoSources}Demo@ARKit/JobsARKitDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@ARKit/JobsARKitDemoVC.swift`,
             },
             {
                 id: "CoreTextLearningDemoVC",
@@ -140,7 +140,7 @@ export const catalog = [
                 subtitle: "JobsDeviceGuardDemoVC",
                 swiftType: "JobsDeviceGuardDemoVC",
                 icon: "shield",
-                source: `${demoSources}Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift`,
             },
             {
                 id: "JobsAudioRecorderDemoVC",
@@ -148,7 +148,7 @@ export const catalog = [
                 subtitle: "JobsAudioRecorderDemoVC",
                 swiftType: "JobsAudioRecorderDemoVC",
                 icon: "mic.fill",
-                source: `${demoSources}Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift`,
             },
             {
                 id: "JobsVoicePlaybackDemoVC",
@@ -156,7 +156,7 @@ export const catalog = [
                 subtitle: "JobsVoicePlaybackDemoVC",
                 swiftType: "JobsVoicePlaybackDemoVC",
                 icon: "waveform",
-                source: `${demoSources}Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift`,
             },
             {
                 id: "JobsBluetoothDemoVC",
@@ -164,7 +164,7 @@ export const catalog = [
                 subtitle: "JobsBluetoothDemoVC",
                 swiftType: "JobsBluetoothDemoVC",
                 icon: "antenna.radiowaves.left.and.right",
-                source: `${demoSources}Demo@JobsBluetooth/JobsBluetoothDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift`,
             },
             {
                 id: "JobsCoreMotionDemoVC",
@@ -172,7 +172,7 @@ export const catalog = [
                 subtitle: "JobsCoreMotionDemoVC",
                 swiftType: "JobsCoreMotionDemoVC",
                 icon: "gyroscope",
-                source: `${demoSources}Demo@CoreMotion/JobsCoreMotionDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@CoreMotion/JobsCoreMotionDemoVC.swift`,
             },
             {
                 id: "JobsSceneDelegateDemoVC",
@@ -180,7 +180,7 @@ export const catalog = [
                 subtitle: "JobsSceneDelegateDemoVC",
                 swiftType: "JobsSceneDelegateDemoVC",
                 icon: "macwindow.on.rectangle",
-                source: `${demoSources}Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift`,
             },
             {
                 id: "JobsMotionAppIconDemoVC",
@@ -188,7 +188,7 @@ export const catalog = [
                 subtitle: "JobsMotionAppIconDemoVC",
                 swiftType: "JobsMotionAppIconDemoVC",
                 icon: "app.badge.checkmark",
-                source: `${demoSources}Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift`,
             },
             {
                 id: "JobsScreenshotTipsDemoVC",
@@ -196,7 +196,7 @@ export const catalog = [
                 subtitle: "JobsScreenshotTipsDemoVC",
                 swiftType: "JobsScreenshotTipsDemoVC",
                 icon: "camera.viewfinder",
-                source: `${demoSources}Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift`,
             },
             {
                 id: "JobsScreenshotProtectionDemoVC",
@@ -204,7 +204,7 @@ export const catalog = [
                 subtitle: "JobsScreenshotProtectionDemoVC",
                 swiftType: "JobsScreenshotProtectionDemoVC",
                 icon: "eye.slash",
-                source: `${demoSources}Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift`,
             },
             {
                 id: "JobsLandscapeSwitchDemoVC",
@@ -212,7 +212,7 @@ export const catalog = [
                 subtitle: "JobsLandscapeSwitchDemoVC",
                 swiftType: "JobsLandscapeSwitchDemoVC",
                 icon: "rectangle.2.swap",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift`,
             },
             {
                 id: "JobsClipboardCueDemoVC",
@@ -220,7 +220,7 @@ export const catalog = [
                 subtitle: "JobsClipboardCueDemoVC",
                 swiftType: "JobsClipboardCueDemoVC",
                 icon: "doc.on.doc.fill",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift`,
             },
             {
                 id: "JobsWidgetDemoVC",
@@ -228,7 +228,7 @@ export const catalog = [
                 subtitle: "JobsWidgetDemoVC",
                 swiftType: "JobsWidgetDemoVC",
                 icon: "widget.small",
-                source: `${demoSources}Demo@Widget/JobsWidgetDemoVC.swift`,
+                source: `${demoSources}Section@系统能力与硬件通信/Demo@Widget/JobsWidgetDemoVC.swift`,
             },
         ],
     },
@@ -242,7 +242,7 @@ export const catalog = [
                 subtitle: "JobsWorkerDemoVC",
                 swiftType: "JobsWorkerDemoVC",
                 icon: "tortoise",
-                source: `${demoSources}Demo@节流防抖/JobsWorkerDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@节流防抖/JobsWorkerDemoVC.swift`,
             },
             {
                 id: "TaskCenterComponentDemoVC",
@@ -250,7 +250,7 @@ export const catalog = [
                 subtitle: "TaskCenterComponentDemoVC",
                 swiftType: "TaskCenterComponentDemoVC",
                 icon: "checklist",
-                source: `${demoSources}Demo@任务中枢/TaskCenterComponentDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@任务中枢/TaskCenterComponentDemoVC.swift`,
             },
             {
                 id: "TimerDemoVC",
@@ -258,7 +258,7 @@ export const catalog = [
                 subtitle: "TimerDemoVC",
                 swiftType: "TimerDemoVC",
                 icon: "timer",
-                source: `${demoSources}Demo@其他/Demo@时间.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@时间.swift`,
             },
             {
                 id: "JobsTimerMgrDemoVC",
@@ -266,7 +266,7 @@ export const catalog = [
                 subtitle: "JobsTimerMgrDemoVC",
                 swiftType: "JobsTimerMgrDemoVC",
                 icon: "stopwatch",
-                source: `${demoSources}Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift`,
             },
             {
                 id: "JobsMultiTimerTableDemoVC",
@@ -274,7 +274,7 @@ export const catalog = [
                 subtitle: "JobsMultiTimerTableDemoVC",
                 swiftType: "JobsMultiTimerTableDemoVC",
                 icon: "list.number",
-                source: `${demoSources}Demo@时时彩/Demo@时时彩.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@时时彩/Demo@时时彩.swift`,
             },
             {
                 id: "JobsImageRotationDemoVC",
@@ -282,7 +282,7 @@ export const catalog = [
                 subtitle: "JobsImageRotationDemoVC",
                 swiftType: "JobsImageRotationDemoVC",
                 icon: "clock.arrow.circlepath",
-                source: `${demoSources}Demo@JobsImageRotation/JobsImageRotationDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift`,
             },
             {
                 id: "AnimatedButtonNumberDemoVC",
@@ -290,7 +290,7 @@ export const catalog = [
                 subtitle: "AnimatedButtonNumberDemoVC",
                 swiftType: "AnimatedButtonNumberDemoVC",
                 icon: "capsule",
-                source: `${demoSources}Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift`,
             },
             {
                 id: "JobsMarqueeDemoVC",
@@ -298,7 +298,7 @@ export const catalog = [
                 subtitle: "JobsMarqueeDemoVC",
                 swiftType: "JobsMarqueeDemoVC",
                 icon: "text.line.first.and.arrowtriangle.forward",
-                source: `${demoSources}Demo@其他/Demo@跑马灯轮播图.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@跑马灯轮播图.swift`,
             },
             {
                 id: "JobsAvatarHistoryDemoVC",
@@ -306,7 +306,7 @@ export const catalog = [
                 subtitle: "JobsAvatarHistoryDemoVC",
                 swiftType: "JobsAvatarHistoryDemoVC",
                 icon: "person.crop.circle",
-                source: `${demoSources}Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift`,
             },
             {
                 id: "JobsCountdownDemoVC",
@@ -314,7 +314,7 @@ export const catalog = [
                 subtitle: "JobsCountdownDemoVC",
                 swiftType: "JobsCountdownDemoVC",
                 icon: "hourglass",
-                source: `${demoSources}Demo@其他/Demo@倒计时.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@倒计时.swift`,
             },
             {
                 id: "ClockDemoVC",
@@ -322,7 +322,7 @@ export const catalog = [
                 subtitle: "ClockDemoVC",
                 swiftType: "ClockDemoVC",
                 icon: "clock",
-                source: `${demoSources}Demo@其他/Demo@钟.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@钟.swift`,
             },
             {
                 id: "LuckyWheelDemoVC",
@@ -330,7 +330,7 @@ export const catalog = [
                 subtitle: "LuckyWheelDemoVC",
                 swiftType: "LuckyWheelDemoVC",
                 icon: "circle.grid.cross",
-                source: `${demoSources}Demo@抽奖轮盘/Demo@抽奖轮盘.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/Demo@抽奖轮盘.swift`,
             },
             {
                 id: "RedPacketRainDemoVC",
@@ -338,7 +338,7 @@ export const catalog = [
                 subtitle: "RedPacketRainDemoVC",
                 swiftType: "RedPacketRainDemoVC",
                 icon: "envelope.open",
-                source: `${demoSources}Demo@红包雨/Demo@红包雨.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@红包雨/Demo@红包雨.swift`,
             },
             {
                 id: "JobsCountdownLayerDemoVC",
@@ -346,7 +346,7 @@ export const catalog = [
                 subtitle: "JobsCountdownLayerDemoVC",
                 swiftType: "JobsCountdownLayerDemoVC",
                 icon: "flame",
-                source: `${demoSources}Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift`,
             },
             {
                 id: "JobsSysProgressDemoVC",
@@ -354,7 +354,7 @@ export const catalog = [
                 subtitle: "JobsSysProgressDemoVC",
                 swiftType: "JobsSysProgressDemoVC",
                 icon: "gauge",
-                source: `${demoSources}Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift`,
             },
             {
                 id: "JobsProgressDemoVC",
@@ -362,7 +362,7 @@ export const catalog = [
                 subtitle: "JobsProgressDemoVC",
                 swiftType: "JobsProgressDemoVC",
                 icon: "chart.bar",
-                source: `${demoSources}Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift`,
+                source: `${demoSources}Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift`,
             },
         ],
     },
@@ -376,7 +376,7 @@ export const catalog = [
                 subtitle: "AnimationEffectLabelDemoVC",
                 swiftType: "AnimationEffectLabelDemoVC",
                 icon: "textformat.123",
-                source: `${demoSources}Demo@动效数字标签/Demo@动效数字（普通标签）.swift`,
+                source: `${demoSources}Section@Label/Demo@动效数字标签/Demo@动效数字（普通标签）.swift`,
             },
             {
                 id: "UILabelScrollingDemoVC",
@@ -384,7 +384,7 @@ export const catalog = [
                 subtitle: "UILabelScrollingDemoVC",
                 swiftType: "UILabelScrollingDemoVC",
                 icon: "text.line.last.and.arrowtriangle.forward",
-                source: `${demoSources}Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift`,
             },
             {
                 id: "JobsLabelBehaviorDemoVC",
@@ -392,7 +392,7 @@ export const catalog = [
                 subtitle: "JobsLabelBehaviorDemoVC",
                 swiftType: "JobsLabelBehaviorDemoVC",
                 icon: "character.textbox",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift`,
             },
             {
                 id: "JobsInteractiveLabelDemoVC",
@@ -400,7 +400,7 @@ export const catalog = [
                 subtitle: "JobsInteractiveLabelDemoVC",
                 swiftType: "JobsInteractiveLabelDemoVC",
                 icon: "hand.tap.fill",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift`,
             },
             {
                 id: "JobsBulletTextDemoVC",
@@ -408,7 +408,7 @@ export const catalog = [
                 subtitle: "JobsBulletTextDemoVC",
                 swiftType: "JobsBulletTextDemoVC",
                 icon: "list.bullet.indent",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift`,
             },
             {
                 id: "JobsLabelRotationDemoVC",
@@ -416,7 +416,7 @@ export const catalog = [
                 subtitle: "JobsLabelRotationDemoVC",
                 swiftType: "JobsLabelRotationDemoVC",
                 icon: "rotate.right",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift`,
             },
         ],
     },
@@ -430,7 +430,7 @@ export const catalog = [
                 subtitle: "JobsIconfontDemoListVC",
                 swiftType: "JobsIconfontDemoListVC",
                 icon: "square.text.square.fill",
-                source: `${demoSources}Demo@JobsIconfont/JobsIconfontDemoListVC.swift`,
+                source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontDemoListVC.swift`,
                 children: [
                     {
                         id: "JobsIconfontDemoListVC.remoteImage",
@@ -438,7 +438,7 @@ export const catalog = [
                         subtitle: "先显示本地图标字体占位图，成功替换；错误 URL 保持兜底图",
                         swiftType: "JobsIconfontRemoteImageDemoVC",
                         icon: "photo",
-                        source: `${demoSources}Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift`,
+                        source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift`,
                     },
                     {
                         id: "JobsIconfontDemoListVC.reuse",
@@ -446,7 +446,7 @@ export const catalog = [
                         subtitle: "快速滚动时自动取消旧任务，并按资源 ID 丢弃过期回调",
                         swiftType: "JobsIconfontReuseListDemoVC",
                         icon: "arrow.left.arrow.right",
-                        source: `${demoSources}Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift`,
+                        source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift`,
                     },
                     {
                         id: "JobsIconfontDemoListVC.cache",
@@ -454,7 +454,7 @@ export const catalog = [
                         subtitle: "同一资源自动加载两次观察缓存，再一键清理并强制重载",
                         swiftType: "JobsIconfontCacheDemoVC",
                         icon: "list.bullet",
-                        source: `${demoSources}Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift`,
+                        source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift`,
                     },
                     {
                         id: "JobsIconfontDemoListVC.iconFont",
@@ -462,7 +462,7 @@ export const catalog = [
                         subtitle: "业务只使用语义枚举，字体名和 Unicode 全部藏在框架内",
                         swiftType: "JobsIconfontGlyphDemoVC",
                         icon: "square.text.square.fill",
-                        source: `${demoSources}Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift`,
+                        source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift`,
                     },
                     {
                         id: "JobsIconfontDemoListVC.textFont",
@@ -470,7 +470,7 @@ export const catalog = [
                         subtitle: "CoreText 动态注册阿里妈妈数智体，不要求配置 UIAppFonts",
                         swiftType: "JobsIconfontTextFontDemoVC",
                         icon: "checkmark.seal",
-                        source: `${demoSources}Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift`,
+                        source: `${demoSources}Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift`,
                     },
                 ],
             },
@@ -486,7 +486,7 @@ export const catalog = [
                 subtitle: "FSPopoverDemoVC",
                 swiftType: "FSPopoverDemoVC",
                 icon: "arrowtriangle.down.circle",
-                source: `${demoSources}Demo@其他/Demo@FSPopoverView.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@FSPopoverView.swift`,
             },
             {
                 id: "PicLoadDemoVC",
@@ -494,7 +494,7 @@ export const catalog = [
                 subtitle: "PicLoadDemoVC",
                 swiftType: "PicLoadDemoVC",
                 icon: "photo",
-                source: `${demoSources}Demo@图片加载/Demo@图片加载.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@图片加载/Demo@图片加载.swift`,
             },
             {
                 id: "BRPickerDemoVC",
@@ -502,7 +502,7 @@ export const catalog = [
                 subtitle: "BRPickerDemoVC",
                 swiftType: "BRPickerDemoVC",
                 icon: "slider.horizontal.3",
-                source: `${demoSources}Demo@其他/Demo@BRPickerViewSwift.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@BRPickerViewSwift.swift`,
             },
             {
                 id: "GKPhotoBrowserByUIKitDemoVC",
@@ -510,7 +510,7 @@ export const catalog = [
                 subtitle: "GKPhotoBrowserByUIKitDemoVC",
                 swiftType: "GKPhotoBrowserByUIKitDemoVC",
                 icon: "photo.on.rectangle",
-                source: `${demoSources}Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift`,
             },
             {
                 id: "GKPhotoBrowserByTextureSwiftSupportDemoVC",
@@ -518,7 +518,7 @@ export const catalog = [
                 subtitle: "GKPhotoBrowserByTextureSwiftSupportDemoVC",
                 swiftType: "GKPhotoBrowserByTextureSwiftSupportDemoVC",
                 icon: "photo.stack",
-                source: `${demoSources}Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift`,
             },
             {
                 id: "ComponentKitLikeKitchenSinkVC",
@@ -526,7 +526,7 @@ export const catalog = [
                 subtitle: "ComponentKitLikeKitchenSinkVC",
                 swiftType: "ComponentKitLikeKitchenSinkVC",
                 icon: "square.3.layers.3d",
-                source: `${demoSources}Demo@Texture/Demo@Texture.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@Texture/Demo@Texture.swift`,
             },
             {
                 id: "LunarDemoVC",
@@ -534,7 +534,7 @@ export const catalog = [
                 subtitle: "LunarDemoVC",
                 swiftType: "LunarDemoVC",
                 icon: "calendar",
-                source: `${demoSources}Demo@其他/Demo@Lunar.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@Lunar.swift`,
             },
             {
                 id: "XLSXDemoVC",
@@ -542,7 +542,7 @@ export const catalog = [
                 subtitle: "XLSXDemoVC",
                 swiftType: "XLSXDemoVC",
                 icon: "tablecells",
-                source: `${demoSources}Demo@XLSX/Demo@XLSX.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@XLSX/Demo@XLSX.swift`,
             },
             {
                 id: "PDFDemoVC",
@@ -550,7 +550,7 @@ export const catalog = [
                 subtitle: "PDFDemoVC",
                 swiftType: "PDFDemoVC",
                 icon: "doc.richtext",
-                source: `${demoSources}Demo@其他/Demo@PDF.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@PDF.swift`,
             },
             {
                 id: "PromiseKitDemoVC",
@@ -558,7 +558,7 @@ export const catalog = [
                 subtitle: "PromiseKitDemoVC",
                 swiftType: "PromiseKitDemoVC",
                 icon: "link",
-                source: `${demoSources}Demo@PromiseKit/PromiseKitDemoVC.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@PromiseKit/PromiseKitDemoVC.swift`,
             },
             {
                 id: "LottieDemoVC",
@@ -566,7 +566,7 @@ export const catalog = [
                 subtitle: "LottieDemoVC",
                 swiftType: "LottieDemoVC",
                 icon: "sparkles",
-                source: `${demoSources}Demo@其他/Demo@Lottie.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@Lottie.swift`,
             },
             {
                 id: "SkeletonViewDemoVC",
@@ -574,7 +574,7 @@ export const catalog = [
                 subtitle: "SkeletonViewDemoVC",
                 swiftType: "SkeletonViewDemoVC",
                 icon: "rectangle.dashed",
-                source: `${demoSources}Demo@骨架屏视图/Demo@骨架屏视图.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@骨架屏视图/Demo@骨架屏视图.swift`,
             },
             {
                 id: "SwiftEntryKitDemoVC",
@@ -582,7 +582,7 @@ export const catalog = [
                 subtitle: "SwiftEntryKitDemoVC",
                 swiftType: "SwiftEntryKitDemoVC",
                 icon: "rectangle.portrait.and.arrow.forward",
-                source: `${demoSources}Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift`,
+                source: `${demoSources}Section@Pods集成@其他外源框架使用示例/Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift`,
             },
             {
                 id: "LiveChatDemoVC",
@@ -590,7 +590,7 @@ export const catalog = [
                 subtitle: "LiveChatDemoVC",
                 swiftType: "LiveChatDemoVC",
                 icon: "bubble.left.and.bubble.right",
-                source: `${demoSources}Demo@其他/Demo@LiveChat.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@LiveChat.swift`,
             },
         ],
     },
@@ -604,7 +604,7 @@ export const catalog = [
                 subtitle: "JobsNetworkingListDemoVC",
                 swiftType: "JobsNetworkingListDemoVC",
                 icon: "network",
-                source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift`,
+                source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift`,
                 children: [
                     {
                         id: "JobsNetworkingListDemoVC.requestAPI",
@@ -612,7 +612,7 @@ export const catalog = [
                         subtitle: "RequestAPIDemoVC",
                         swiftType: "RequestAPIDemoVC",
                         icon: "arrow.up.right",
-                        source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift`,
+                        source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift`,
                     },
                     {
                         id: "JobsNetworkingListDemoVC.uploadFile",
@@ -620,7 +620,7 @@ export const catalog = [
                         subtitle: "UploadFileDemoVC",
                         swiftType: "UploadFileDemoVC",
                         icon: "arrow.up.doc",
-                        source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift`,
+                        source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift`,
                     },
                     {
                         id: "JobsNetworkingListDemoVC.concurrentRequests",
@@ -628,7 +628,7 @@ export const catalog = [
                         subtitle: "ConcurrentRequestsDemoVC",
                         swiftType: "ConcurrentRequestsDemoVC",
                         icon: "arrow.triangle.branch",
-                        source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift`,
+                        source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift`,
                     },
                     {
                         id: "JobsNetworkingListDemoVC.downloadToLocal",
@@ -636,7 +636,7 @@ export const catalog = [
                         subtitle: "DownloadToLocalDemoVC",
                         swiftType: "DownloadToLocalDemoVC",
                         icon: "arrow.down.doc",
-                        source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift`,
+                        source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift`,
                     },
                     {
                         id: "JobsNetworkingListDemoVC.generalRequest",
@@ -644,7 +644,7 @@ export const catalog = [
                         subtitle: "GeneralRequestDemoVC",
                         swiftType: "GeneralRequestDemoVC",
                         icon: "network",
-                        source: `${demoSources}Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift`,
+                        source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift`,
                     },
                 ],
             },
@@ -654,7 +654,7 @@ export const catalog = [
                 subtitle: "JobsNetworkingDemoVC",
                 swiftType: "JobsNetworkingDemoVC",
                 icon: "server.rack",
-                source: `${demoSources}Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift`,
+                source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift`,
             },
             {
                 id: "YTKNetworkDemoVC",
@@ -744,7 +744,7 @@ export const catalog = [
                 subtitle: "JobsWebSocketDemoVC",
                 swiftType: "JobsWebSocketDemoVC",
                 icon: "arrow.left.arrow.right.circle.fill",
-                source: `${demoSources}Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift`,
+                source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift`,
             },
             {
                 id: "MoyaDemoVC",
@@ -752,7 +752,7 @@ export const catalog = [
                 subtitle: "MoyaDemoVC",
                 swiftType: "MoyaDemoVC",
                 icon: "drop",
-                source: `${demoSources}Demo@Moya/Demo@Moya.swift`,
+                source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@Moya/Demo@Moya.swift`,
             },
             {
                 id: "AFDemoVC",
@@ -760,7 +760,7 @@ export const catalog = [
                 subtitle: "AFDemoVC",
                 swiftType: "AFDemoVC",
                 icon: "cloud",
-                source: `${demoSources}Demo@Alamofire/Demo@Alamofire.swift`,
+                source: `${demoSources}Section@Pods集成@网络请求适用示例/Demo@Alamofire/Demo@Alamofire.swift`,
             },
         ],
     },
@@ -774,7 +774,7 @@ export const catalog = [
                 subtitle: "UnityDemoVC",
                 swiftType: "UnityDemoVC",
                 icon: "cube",
-                source: `${demoSources}Demo@Unity/Demo@Unity.swift`,
+                source: `${demoSources}Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift`,
                 swiftAvailability: "device",
             },
             {
@@ -783,7 +783,7 @@ export const catalog = [
                 subtitle: "FlutterDemoVC",
                 swiftType: "FlutterDemoVC",
                 icon: "arrow.left.arrow.right",
-                source: "JobsSwiftBaseConfigDemo/业务逻辑/控制器/TODO/Demo@Flutter/Demo@Flutter.swift",
+                source: "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift",
             },
         ],
     },
@@ -797,7 +797,7 @@ export const catalog = [
                 subtitle: "HKLocalRecordVC",
                 swiftType: "HKLocalRecordVC",
                 icon: "record.circle",
-                source: `${demoSources}Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift`,
+                source: `${demoSources}Section@直播项目相关/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift`,
             },
             {
                 id: "LiveCommentDemoVC",
@@ -805,7 +805,7 @@ export const catalog = [
                 subtitle: "LiveCommentDemoVC",
                 swiftType: "LiveCommentDemoVC",
                 icon: "text.bubble",
-                source: `${demoSources}Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift`,
+                source: `${demoSources}Section@直播项目相关/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift`,
             },
             {
                 id: "HKLiveVC",
@@ -813,7 +813,7 @@ export const catalog = [
                 subtitle: "HKLiveVC",
                 swiftType: "HKLiveVC",
                 icon: "dot.radiowaves.left.and.right",
-                source: `${demoSources}Demo@HaishinKit/HaishinKit@直播推流.swift`,
+                source: `${demoSources}Section@直播项目相关/Demo@HaishinKit/HaishinKit@直播推流.swift`,
             },
             {
                 id: "BMPlayerDemoVC",
@@ -821,7 +821,7 @@ export const catalog = [
                 subtitle: "BMPlayerDemoVC",
                 swiftType: "BMPlayerDemoVC",
                 icon: "play.rectangle",
-                source: `${demoSources}Demo@BMPlayer/VC/Demo@BMPlayer.swift`,
+                source: `${demoSources}Section@直播项目相关/Demo@BMPlayer/VC/Demo@BMPlayer.swift`,
             },
             {
                 id: "PNPlayerDemoVC",
@@ -829,7 +829,7 @@ export const catalog = [
                 subtitle: "PNPlayerDemoVC",
                 swiftType: "PNPlayerDemoVC",
                 icon: "play.square",
-                source: `${demoSources}Demo@PNPlayer/Demo@PNPlayer.swift`,
+                source: `${demoSources}Section@直播项目相关/Demo@PNPlayer/Demo@PNPlayer.swift`,
             },
         ],
     },
@@ -843,7 +843,7 @@ export const catalog = [
                 subtitle: "FoldTableDemoVC",
                 swiftType: "FoldTableDemoVC",
                 icon: "rectangle.compress.vertical",
-                source: `${demoSources}Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift`,
             },
             {
                 id: "JobsWalletDemoVC",
@@ -851,7 +851,7 @@ export const catalog = [
                 subtitle: "JobsWalletDemoVC",
                 swiftType: "JobsWalletDemoVC",
                 icon: "creditcard",
-                source: `${demoSources}Demo@钱包卡片效果/Demo@钱包卡片效果.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@钱包卡片效果/Demo@钱包卡片效果.swift`,
             },
             {
                 id: "TransparentRegionVC",
@@ -859,7 +859,7 @@ export const catalog = [
                 subtitle: "TransparentRegionVC",
                 swiftType: "TransparentRegionVC",
                 icon: "viewfinder",
-                source: `${demoSources}Demo@镂空特效/Demo@镂空特效.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@镂空特效/Demo@镂空特效.swift`,
             },
             {
                 id: "MosaicDemoListVC",
@@ -867,7 +867,7 @@ export const catalog = [
                 subtitle: "MosaicDemoListVC",
                 swiftType: "MosaicDemoListVC",
                 icon: "square.grid.3x3",
-                source: `${demoSources}Demo@打马赛克/MosaicDemoListVC.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@打马赛克/MosaicDemoListVC.swift`,
                 children: [
                     {
                         id: "MosaicDemoListVC.wholeImage",
@@ -875,7 +875,7 @@ export const catalog = [
                         subtitle: "右侧拖动开关控制马赛克块大小，图片经 SDWebImage 封装加载",
                         swiftType: "MosaicWholeImageDemoVC",
                         icon: "square.grid.3x3",
-                        source: `${demoSources}Demo@打马赛克/MosaicWholeImageDemoVC.swift`,
+                        source: `${demoSources}Section@炫技特效/Demo@打马赛克/MosaicWholeImageDemoVC.swift`,
                     },
                     {
                         id: "MosaicDemoListVC.brush",
@@ -883,7 +883,7 @@ export const catalog = [
                         subtitle: "右上角开关开启后，手指划过的位置局部马赛克，图片经 Kingfisher 封装加载",
                         swiftType: "MosaicBrushDemoVC",
                         icon: "paintbrush",
-                        source: `${demoSources}Demo@打马赛克/MosaicBrushDemoVC.swift`,
+                        source: `${demoSources}Section@炫技特效/Demo@打马赛克/MosaicBrushDemoVC.swift`,
                     },
                 ],
             },
@@ -893,7 +893,7 @@ export const catalog = [
                 subtitle: "JobsLongPressLikeDemoVC",
                 swiftType: "JobsLongPressLikeDemoVC",
                 icon: "hand.thumbsup.fill",
-                source: `${demoSources}Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift`,
             },
             {
                 id: "JobsDouyinRefreshDemoVC",
@@ -901,7 +901,7 @@ export const catalog = [
                 subtitle: "JobsDouyinRefreshDemoVC",
                 swiftType: "JobsDouyinRefreshDemoVC",
                 icon: "music.note",
-                source: `${demoSources}Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift`,
             },
             {
                 id: "SphereDemoVC",
@@ -909,7 +909,7 @@ export const catalog = [
                 subtitle: "SphereDemoVC",
                 swiftType: "SphereDemoVC",
                 icon: "globe.asia.australia",
-                source: `${demoSources}Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift`,
             },
             {
                 id: "IrregularButtonDemoVC",
@@ -917,7 +917,7 @@ export const catalog = [
                 subtitle: "IrregularButtonDemoVC",
                 swiftType: "IrregularButtonDemoVC",
                 icon: "hexagon",
-                source: `${demoSources}Demo@不规则形状按钮/Demo@不规则形状按钮.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@不规则形状按钮/Demo@不规则形状按钮.swift`,
             },
             {
                 id: "JobsCardStackDemoVC",
@@ -925,7 +925,7 @@ export const catalog = [
                 subtitle: "JobsCardStackDemoVC",
                 swiftType: "JobsCardStackDemoVC",
                 icon: "rectangle.stack",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift`,
             },
             {
                 id: "JobsDockingScrollDemoVC",
@@ -933,7 +933,7 @@ export const catalog = [
                 subtitle: "JobsDockingScrollDemoVC",
                 swiftType: "JobsDockingScrollDemoVC",
                 icon: "arrow.up.and.down.square",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift`,
             },
             {
                 id: "SlideToUnlockDemoVC",
@@ -941,7 +941,7 @@ export const catalog = [
                 subtitle: "SlideToUnlockDemoVC",
                 swiftType: "SlideToUnlockDemoVC",
                 icon: "lock.open",
-                source: `${demoSources}Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift`,
             },
             {
                 id: "GestureUnlockDemoVC",
@@ -949,7 +949,7 @@ export const catalog = [
                 subtitle: "GestureUnlockDemoVC",
                 swiftType: "GestureUnlockDemoVC",
                 icon: "hand.draw",
-                source: `${demoSources}Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift`,
             },
             {
                 id: "FTDashboadDemoVC",
@@ -957,7 +957,7 @@ export const catalog = [
                 subtitle: "FTDashboadDemoVC",
                 swiftType: "FTDashboadDemoVC",
                 icon: "speedometer",
-                source: `${demoSources}Demo@仪表盘/Demo@仪表盘.swift`,
+                source: `${demoSources}Section@炫技特效/Demo@仪表盘/Demo@仪表盘.swift`,
             },
         ],
     },
@@ -971,7 +971,7 @@ export const catalog = [
                 subtitle: "JobsButtonDemoVC",
                 swiftType: "JobsButtonDemoVC",
                 icon: "circle",
-                source: `${demoSources}Demo@JobsButton/JobsButtonDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@JobsButton/JobsButtonDemoVC.swift`,
             },
             {
                 id: "UIButtonDemoVC",
@@ -979,7 +979,7 @@ export const catalog = [
                 subtitle: "UIButtonDemoVC",
                 swiftType: "UIButtonDemoVC",
                 icon: "capsule.fill",
-                source: `${demoSources}Demo@其他/Demo@按钮.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@按钮.swift`,
             },
             {
                 id: "UIButtonBackgroundColorDemoVC",
@@ -987,7 +987,7 @@ export const catalog = [
                 subtitle: "UIButtonBackgroundColorDemoVC",
                 swiftType: "UIButtonBackgroundColorDemoVC",
                 icon: "paintbrush",
-                source: `${demoSources}Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift`,
             },
             {
                 id: "BaseWebViewDemoVC",
@@ -995,7 +995,7 @@ export const catalog = [
                 subtitle: "BaseWebViewDemoVC",
                 swiftType: "BaseWebViewDemoVC",
                 icon: "safari",
-                source: `${demoSources}Demo@其他/Demo@网页加载互动.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@网页加载互动.swift`,
             },
             {
                 id: "UITextFieldDemoVC",
@@ -1003,7 +1003,7 @@ export const catalog = [
                 subtitle: "UITextFieldDemoVC",
                 swiftType: "UITextFieldDemoVC",
                 icon: "textbox",
-                source: `${demoSources}Demo@其他/Demo@输入框.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@输入框.swift`,
             },
             {
                 id: "UITextViewDemoVC",
@@ -1011,7 +1011,7 @@ export const catalog = [
                 subtitle: "UITextViewDemoVC",
                 swiftType: "UITextViewDemoVC",
                 icon: "text.cursor",
-                source: `${demoSources}Demo@其他/Demo@输入文本.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@输入文本.swift`,
             },
             {
                 id: "JobsHandwritingDemoVC",
@@ -1019,7 +1019,7 @@ export const catalog = [
                 subtitle: "JobsHandwritingDemoVC",
                 swiftType: "JobsHandwritingDemoVC",
                 icon: "pencil.tip.crop.circle",
-                source: `${demoSources}Demo@手写板/JobsHandwritingDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@手写板/JobsHandwritingDemoVC.swift`,
             },
             {
                 id: "EmptyTableViewDemoVC",
@@ -1027,7 +1027,7 @@ export const catalog = [
                 subtitle: "EmptyTableViewDemoVC",
                 swiftType: "EmptyTableViewDemoVC",
                 icon: "list.bullet.rectangle",
-                source: `${demoSources}Demo@其他/Demo@UITableView.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@UITableView.swift`,
             },
             {
                 id: "JobsContactIndexDemoVC",
@@ -1035,7 +1035,7 @@ export const catalog = [
                 subtitle: "JobsContactIndexDemoVC",
                 swiftType: "JobsContactIndexDemoVC",
                 icon: "person.crop.rectangle",
-                source: `${demoSources}Demo@联系人字母索引/JobsContactIndexDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@联系人字母索引/JobsContactIndexDemoVC.swift`,
             },
             {
                 id: "UITableViewCellCornerDemoVC",
@@ -1043,7 +1043,7 @@ export const catalog = [
                 subtitle: "UITableViewCellCornerDemoVC",
                 swiftType: "UITableViewCellCornerDemoVC",
                 icon: "rectangle.roundedtop",
-                source: `${demoSources}Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift`,
             },
             {
                 id: "EmptyCollectionViewDemoVC",
@@ -1051,7 +1051,7 @@ export const catalog = [
                 subtitle: "EmptyCollectionViewDemoVC",
                 swiftType: "EmptyCollectionViewDemoVC",
                 icon: "square.grid.2x2",
-                source: `${demoSources}Demo@其他/Demo@UICollectionView.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@UICollectionView.swift`,
             },
             {
                 id: "JobsSwiftCommentDemoVC",
@@ -1059,7 +1059,7 @@ export const catalog = [
                 subtitle: "JobsSwiftCommentDemoVC",
                 swiftType: "JobsSwiftCommentDemoVC",
                 icon: "message",
-                source: `${demoSources}Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift`,
             },
             {
                 id: "JobsSwiftSearcherDemoVC",
@@ -1067,7 +1067,7 @@ export const catalog = [
                 subtitle: "JobsSwiftSearcherDemoVC",
                 swiftType: "JobsSwiftSearcherDemoVC",
                 icon: "magnifyingglass",
-                source: `${demoSources}Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift`,
             },
             {
                 id: "JobsContextMenuDemoVC",
@@ -1075,7 +1075,7 @@ export const catalog = [
                 subtitle: "JobsContextMenuDemoVC",
                 swiftType: "JobsContextMenuDemoVC",
                 icon: "hand.tap",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift`,
             },
             {
                 id: "JobsButtonCoverCellDemoListVC",
@@ -1083,7 +1083,7 @@ export const catalog = [
                 subtitle: "JobsButtonCoverCellDemoListVC",
                 swiftType: "JobsButtonCoverCellDemoListVC",
                 icon: "rectangle.grid.1x2",
-                source: `${demoSources}Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift`,
+                source: `${demoSources}Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift`,
                 children: [
                     {
                         id: "JobsButtonCoverCellDemoListVC.tableView",
@@ -1091,7 +1091,7 @@ export const catalog = [
                         subtitle: "按钮完整覆盖 UITableViewCell，Cell 负责列表排布",
                         swiftType: "BtnFullOnTBVCellDemoVC",
                         icon: "list.bullet.rectangle",
-                        source: `${demoSources}Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift`,
+                        source: `${demoSources}Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift`,
                     },
                     {
                         id: "JobsButtonCoverCellDemoListVC.collectionView",
@@ -1099,7 +1099,7 @@ export const catalog = [
                         subtitle: "按钮完整覆盖 UICollectionViewCell，Cell 负责网格排布",
                         swiftType: "BtnFullOnCVCellDemoVC",
                         icon: "square.grid.2x2",
-                        source: `${demoSources}Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift`,
+                        source: `${demoSources}Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift`,
                     },
                 ],
             },
@@ -1109,7 +1109,7 @@ export const catalog = [
                 subtitle: "JobsNavigationDemoVC",
                 swiftType: "JobsNavigationDemoVC",
                 icon: "arrow.triangle.turn.up.right.diamond",
-                source: `${demoSources}Demo@其他/Demo@系统导航栏.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@系统导航栏.swift`,
             },
         ],
     },
@@ -1123,7 +1123,7 @@ export const catalog = [
                 subtitle: "JobsDebugPanelDemoVC",
                 swiftType: "JobsDebugPanelDemoVC",
                 icon: "ladybug",
-                source: `${demoSources}Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift`,
                 swiftAvailability: "debug",
             },
             {
@@ -1132,7 +1132,7 @@ export const catalog = [
                 subtitle: "LocalNotificationDemoVC",
                 swiftType: "LocalNotificationDemoVC",
                 icon: "bell",
-                source: `${demoSources}Demo@本地通知/LocalNotificationDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@本地通知/LocalNotificationDemoVC.swift`,
             },
             {
                 id: "JobsSwiftRefresherDemoVC",
@@ -1140,7 +1140,7 @@ export const catalog = [
                 subtitle: "JobsSwiftRefresherDemoVC",
                 swiftType: "JobsSwiftRefresherDemoVC",
                 icon: "arrow.clockwise",
-                source: `${demoSources}Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift`,
             },
             {
                 id: "KeyboardDemoVC",
@@ -1148,7 +1148,7 @@ export const catalog = [
                 subtitle: "KeyboardDemoVC",
                 swiftType: "KeyboardDemoVC",
                 icon: "keyboard",
-                source: `${demoSources}Demo@其他/Demo@键盘.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@键盘.swift`,
             },
             {
                 id: "PhotoAlbumDemoVC",
@@ -1156,7 +1156,7 @@ export const catalog = [
                 subtitle: "PhotoAlbumDemoVC",
                 swiftType: "PhotoAlbumDemoVC",
                 icon: "camera",
-                source: `${demoSources}Demo@相册选择/Demo@相册选择.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@相册选择/Demo@相册选择.swift`,
             },
             {
                 id: "JobsSaltedImageStoreDemoVC",
@@ -1164,7 +1164,7 @@ export const catalog = [
                 subtitle: "JobsSaltedImageStoreDemoVC",
                 swiftType: "JobsSaltedImageStoreDemoVC",
                 icon: "lock.doc.fill",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift`,
             },
             {
                 id: "JobsRandomNumberDemoVC",
@@ -1172,7 +1172,7 @@ export const catalog = [
                 subtitle: "JobsRandomNumberDemoVC",
                 swiftType: "JobsRandomNumberDemoVC",
                 icon: "die.face.5",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift`,
             },
             {
                 id: "JobsSwiftCountryCodeCtrlDemoVC",
@@ -1180,7 +1180,7 @@ export const catalog = [
                 subtitle: "JobsSwiftCountryCodeCtrlDemoVC",
                 swiftType: "JobsSwiftCountryCodeCtrlDemoVC",
                 icon: "flag",
-                source: `${demoSources}Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift`,
             },
             {
                 id: "JobsSwiftCalendarDemoVC",
@@ -1188,7 +1188,7 @@ export const catalog = [
                 subtitle: "JobsSwiftCalendarDemoVC",
                 swiftType: "JobsSwiftCalendarDemoVC",
                 icon: "calendar.badge.plus",
-                source: `${demoSources}Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift`,
             },
             {
                 id: "JobsSwiftExcelDemoVC",
@@ -1196,7 +1196,7 @@ export const catalog = [
                 subtitle: "JobsSwiftExcelDemoVC",
                 swiftType: "JobsSwiftExcelDemoVC",
                 icon: "tablecells.fill",
-                source: `${demoSources}Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift`,
             },
             {
                 id: "JobsSwiftPatchDemoVC",
@@ -1204,7 +1204,7 @@ export const catalog = [
                 subtitle: "JobsSwiftPatchDemoVC",
                 swiftType: "JobsSwiftPatchDemoVC",
                 icon: "wrench",
-                source: `${demoSources}Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift`,
             },
             {
                 id: "JobsControlEventsDemoVC",
@@ -1212,7 +1212,7 @@ export const catalog = [
                 subtitle: "JobsControlEventsDemoVC",
                 swiftType: "JobsControlEventsDemoVC",
                 icon: "gamecontroller",
-                source: `${demoSources}Demo@其他/Demo@控制层回调.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@控制层回调.swift`,
             },
             {
                 id: "JobsSwiftNumberStepperDemoVC",
@@ -1220,7 +1220,7 @@ export const catalog = [
                 subtitle: "JobsSwiftNumberStepperDemoVC",
                 swiftType: "JobsSwiftNumberStepperDemoVC",
                 icon: "plusminus.circle",
-                source: `${demoSources}Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift`,
             },
             {
                 id: "JobsSwiftGraphicCaptchaDemoVC",
@@ -1228,7 +1228,7 @@ export const catalog = [
                 subtitle: "JobsSwiftGraphicCaptchaDemoVC",
                 swiftType: "JobsSwiftGraphicCaptchaDemoVC",
                 icon: "checkmark.shield",
-                source: `${demoSources}Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift`,
             },
             {
                 id: "TabBarDemoVC",
@@ -1236,7 +1236,7 @@ export const catalog = [
                 subtitle: "TabBarDemoVC",
                 swiftType: "TabBarDemoVC",
                 icon: "rectangle.bottomthird.inset.filled",
-                source: `${demoSources}Demo@自定义TabBar/Demo@自定义TabBar.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@自定义TabBar/Demo@自定义TabBar.swift`,
             },
             {
                 id: "ToastDemoVC",
@@ -1244,7 +1244,7 @@ export const catalog = [
                 subtitle: "ToastDemoVC",
                 swiftType: "ToastDemoVC",
                 icon: "text.bubble.fill",
-                source: `${demoSources}Demo@其他/Demo@弹出提示.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@弹出提示.swift`,
             },
             {
                 id: "UIAlertDemoVC",
@@ -1252,7 +1252,7 @@ export const catalog = [
                 subtitle: "UIAlertDemoVC",
                 swiftType: "UIAlertDemoVC",
                 icon: "exclamationmark.triangle",
-                source: `${demoSources}Demo@其他/Demo@系统弹出框.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@系统弹出框.swift`,
             },
             {
                 id: "QRCodeDemoVC",
@@ -1260,7 +1260,7 @@ export const catalog = [
                 subtitle: "QRCodeDemoVC",
                 swiftType: "QRCodeDemoVC",
                 icon: "qrcode",
-                source: `${demoSources}Demo@其他/Demo@生成二维码和条形码.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@生成二维码和条形码.swift`,
             },
             {
                 id: "CNIDDemoVC",
@@ -1268,7 +1268,7 @@ export const catalog = [
                 subtitle: "CNIDDemoVC",
                 swiftType: "CNIDDemoVC",
                 icon: "person.text.rectangle",
-                source: `${demoSources}Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift`,
             },
             {
                 id: "TraitChangeDemoVC",
@@ -1276,7 +1276,7 @@ export const catalog = [
                 subtitle: "TraitChangeDemoVC",
                 swiftType: "TraitChangeDemoVC",
                 icon: "circle.lefthalf.fill",
-                source: `${demoSources}Demo@其他/Demo@测试UITraitChange.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@测试UITraitChange.swift`,
             },
             {
                 id: "JobsOpenDemoVC",
@@ -1284,7 +1284,7 @@ export const catalog = [
                 subtitle: "JobsOpenDemoVC",
                 swiftType: "JobsOpenDemoVC",
                 icon: "arrow.up.right.square",
-                source: `${demoSources}Demo@其他/Demo@打开模块.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@打开模块.swift`,
             },
             {
                 id: "SnapKitAnimationDemoVC",
@@ -1292,7 +1292,7 @@ export const catalog = [
                 subtitle: "SnapKitAnimationDemoVC",
                 swiftType: "SnapKitAnimationDemoVC",
                 icon: "arrow.up.and.down.and.arrow.left.and.right",
-                source: `${demoSources}Demo@其他/SnapKitAnimationDemoVC.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/SnapKitAnimationDemoVC.swift`,
             },
         ],
     },
@@ -1306,7 +1306,7 @@ export const catalog = [
                 subtitle: "MessageListDemoVC",
                 swiftType: "MessageListDemoVC",
                 icon: "envelope",
-                source: `${demoSources}临时项目页面/经典的消息页面/MessageListDemoVC.swift`,
+                source: `${demoSources}Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageListDemoVC.swift`,
             },
             {
                 id: "JobsPostDraftDemoVC",
@@ -1314,7 +1314,7 @@ export const catalog = [
                 subtitle: "JobsPostDraftDemoVC",
                 swiftType: "JobsPostDraftDemoVC",
                 icon: "square.and.pencil",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift`,
             },
             {
                 id: "LGOEditProfileDemoVC",
@@ -1322,7 +1322,7 @@ export const catalog = [
                 subtitle: "LGOEditProfileDemoVC",
                 swiftType: "LGOEditProfileDemoVC",
                 icon: "person.crop.circle",
-                source: `${demoSources}临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift`,
+                source: `${demoSources}Section@一些常见功能模块页面/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift`,
             },
             {
                 id: "HomeLinkageDemoListVC",
@@ -1330,7 +1330,7 @@ export const catalog = [
                 subtitle: "HomeLinkageDemoListVC",
                 swiftType: "HomeLinkageDemoListVC",
                 icon: "rectangle.split.2x1",
-                source: `${demoSources}Demo@首页联动/VC/HomeLinkageDemoListVC.swift`,
+                source: `${demoSources}Section@一些常见功能模块页面/Demo@首页联动/VC/HomeLinkageDemoListVC.swift`,
                 children: [
                     {
                         id: "HomeLinkageDemoListVC.cashback",
@@ -1338,7 +1338,7 @@ export const catalog = [
                         subtitle: "JXSegmentedView 页签联动示例",
                         swiftType: "CashbackRootVC",
                         icon: "rectangle.split.2x1",
-                        source: `${demoSources}Demo@首页联动/VC/Demo@首页联动.swift`,
+                        source: `${demoSources}Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift`,
                     },
                     {
                         id: "HomeLinkageDemoListVC.linkageMenu",
@@ -1346,7 +1346,7 @@ export const catalog = [
                         subtitle: "",
                         swiftType: "JobsSwiftLinkageMenuViewDemoVC",
                         icon: "sidebar.left",
-                        source: `${demoSources}Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift`,
+                        source: `${demoSources}Section@补充资料与示例/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift`,
                     },
                 ],
             },
@@ -1356,7 +1356,7 @@ export const catalog = [
                 subtitle: "JobsAppDoorDemoVC",
                 swiftType: "JobsAppDoorDemoVC",
                 icon: "key",
-                source: `${demoSources}Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift`,
+                source: `${demoSources}Section@一些常见功能模块页面/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift`,
             },
         ],
     },
@@ -1370,7 +1370,7 @@ export const catalog = [
                 subtitle: "CashbackRootVC",
                 swiftType: "CashbackRootVC",
                 icon: "rectangle.split.2x1",
-                source: `${demoSources}Demo@首页联动/VC/Demo@首页联动.swift`,
+                source: `${demoSources}Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift`,
             },
         ],
     },
@@ -1384,7 +1384,7 @@ export const catalog = [
                 subtitle: "JobsMarkdownDocumentsDemoVC",
                 swiftType: "JobsMarkdownDocumentsDemoVC",
                 icon: "book.closed.fill",
-                source: `${demoSources}Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift`,
+                source: `${demoSources}Section@富文本／普通文本处理/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift`,
             },
             {
                 id: "RichTextDemoVC",
@@ -1392,7 +1392,7 @@ export const catalog = [
                 subtitle: "RichTextDemoVC",
                 swiftType: "RichTextDemoVC",
                 icon: "textformat",
-                source: `${demoSources}Demo@富文本/Demo@富文本.swift`,
+                source: `${demoSources}Section@富文本／普通文本处理/Demo@富文本/Demo@富文本.swift`,
             },
             {
                 id: "JobsTextDemoVC",
@@ -1400,7 +1400,7 @@ export const catalog = [
                 subtitle: "JobsTextDemoVC",
                 swiftType: "JobsTextDemoVC",
                 icon: "character.book.closed",
-                source: `${demoSources}Demo@其他/Demo@JobsText.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@JobsText.swift`,
             },
             {
                 id: "JobsStringCompressionDemoVC",
@@ -1408,7 +1408,7 @@ export const catalog = [
                 subtitle: "JobsStringCompressionDemoVC",
                 swiftType: "JobsStringCompressionDemoVC",
                 icon: "archivebox.fill",
-                source: `${demoSources}Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift`,
+                source: `${demoSources}Section@Label/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift`,
             },
         ],
     },
@@ -1422,7 +1422,7 @@ export const catalog = [
                 subtitle: "JobsViewPushDemoVC",
                 swiftType: "JobsViewPushDemoVC",
                 icon: "arrow.right.square",
-                source: `${demoSources}Demo@JobsViewPush/JobsViewPushDemoVC.swift`,
+                source: `${demoSources}Section@安全推页面（高度自定义）/Demo@JobsViewPush/JobsViewPushDemoVC.swift`,
             },
             {
                 id: "JobsSideDrawerDemoVC",
@@ -1430,7 +1430,7 @@ export const catalog = [
                 subtitle: "JobsSideDrawerDemoVC",
                 swiftType: "JobsSideDrawerDemoVC",
                 icon: "sidebar.left",
-                source: `${demoSources}Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift`,
+                source: `${demoSources}Section@安全推页面（高度自定义）/Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift`,
             },
             {
                 id: "SafetyPushDemoVC",
@@ -1438,7 +1438,7 @@ export const catalog = [
                 subtitle: "SafetyPushDemoVC",
                 swiftType: "SafetyPushDemoVC",
                 icon: "shield.lefthalf.fill",
-                source: `${demoSources}Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift`,
+                source: `${demoSources}Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift`,
             },
             {
                 id: "SafetyPresentDemoVC",
@@ -1446,7 +1446,7 @@ export const catalog = [
                 subtitle: "SafetyPresentDemoVC",
                 swiftType: "SafetyPresentDemoVC",
                 icon: "rectangle.portrait.and.arrow.right",
-                source: `${demoSources}Demo@推出页面/Demo@安全Present/Demo@安全Present.swift`,
+                source: `${demoSources}Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Present/Demo@安全Present.swift`,
             },
         ],
     },
@@ -1460,7 +1460,7 @@ export const catalog = [
                 subtitle: "SwiftPackageManagerDemoVC",
                 swiftType: "SwiftPackageManagerDemoVC",
                 icon: "shippingbox.fill",
-                source: `${demoSources}Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift`,
+                source: `${demoSources}Section@其他/Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift`,
             },
             {
                 id: "SafeCodableDemoVC",
@@ -1468,7 +1468,7 @@ export const catalog = [
                 subtitle: "SafeCodableDemoVC",
                 swiftType: "SafeCodableDemoVC",
                 icon: "doc.text",
-                source: `${demoSources}Demo@其他/Demo@解码.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@解码.swift`,
             },
             {
                 id: "SnowflakeDemoVC",
@@ -1476,7 +1476,7 @@ export const catalog = [
                 subtitle: "SnowflakeDemoVC",
                 swiftType: "SnowflakeDemoVC",
                 icon: "snowflake",
-                source: `${demoSources}Demo@其他/Demo@Snowflake.swift`,
+                source: `${demoSources}Section@实用工具集/Demo@其他/Demo@Snowflake.swift`,
             },
         ],
     },

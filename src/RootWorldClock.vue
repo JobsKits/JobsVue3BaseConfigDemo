@@ -173,9 +173,9 @@ onBeforeUnmount(() => {
 .world-clock-format input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: white; box-shadow: 0 1px 4px #0004; }
 .world-clock-format input:checked { background: #248340; }
 .world-clock-format input:checked::after { left: 22px; }
-.world-clock-local { margin: 12px 16px; padding: 16px 20px; border-radius: 16px; background: #89f9da; color: #004d40; }
+.world-clock-local { margin: 12px 16px; padding: 16px 20px; border-radius: 16px; background: var(--world-clock-local-surface); color: var(--world-clock-local-text); }
 .world-clock-local h2 { margin: 0 0 7px; font-size: 20px; }
-.world-clock-local p { margin: 0; color: #156352; overflow-wrap: anywhere; }
+.world-clock-local p { margin: 0; color: var(--world-clock-local-detail); overflow-wrap: anywhere; }
 .world-clock-time { display: block; margin-block: 7px; font-size: clamp(27px, 8vw, 35px); font-variant-numeric: tabular-nums; }
 .world-clock-heading { margin: 0; padding: 8px 16px; color: var(--muted); font-size: 13px; font-weight: 500; }
 .world-clock-zones { list-style: none; margin: 0; padding: 0; background: var(--raised); }
@@ -183,6 +183,4 @@ onBeforeUnmount(() => {
 .world-clock-zone :is(span, time) { color: var(--muted); }
 .world-clock-zone time { font-variant-numeric: tabular-nums; }
 .world-clock-empty { display: block; margin: 16px auto; }
-:global([data-theme='dark']) .world-clock-local { background: #0e3d33; color: #d4fff1; }
-:global([data-theme='dark']) .world-clock-local p { color: #aadbca; }
 </style>

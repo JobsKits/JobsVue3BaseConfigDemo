@@ -10,10 +10,11 @@
     "test": "node --test Tests",
     "build": "vite build",
     "preview": "vite preview",
-    "postinstall": "node Tools/Postinstall/postinstall.mjs",
-    "automation": "node Tools/browser-inspection.mjs vue3"
+    "postinstall": "node Scripts/Tools/Postinstall/postinstall.mjs",
+    "automation": "node Scripts/Tools/browser-inspection.mjs vue3"
   },
   "dependencies": {
+    "@jobs-vue/media-grid": "1.0.0",
     "@jobs-vue/advanced-list": "1.0.0",
     "@jobs-vue/catalog": "1.0.0",
     "@jobs-vue/demos": "1.0.0",

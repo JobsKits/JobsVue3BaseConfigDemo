@@ -1,36 +1,11 @@
+@import './theme-colors.css';
+
 :root {
   font: 400 16px/1.35 -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --bg: #fff;
-  --surface: #f1f1f7;
-  --raised: #fff;
-  --text: #111114;
-  --muted: #62626e;
-  --border: #d9d9e2;
-  --accent: #075fbf;
-  --accent-text: #fff;
-  --danger: #ad2439;
-  --success: #176d3a;
-  --overlay: #14141b55;
-  --highlight: #785100;
   --demo-shell-width: 760px;
   --demo-header-bottom: calc(52px + env(safe-area-inset-top));
-  color-scheme: light;
 }
-:root[data-theme=dark] {
-  --bg: #15161b;
-  --surface: #24252d;
-  --raised: #1d1e25;
-  --text: #f5f5fa;
-  --muted: #b2b3bf;
-  --border: #3f414f;
-  --accent: #85bcff;
-  --accent-text: #0b203e;
-  --danger: #ff8598;
-  --success: #87d7a1;
-  --overlay: #040508b8;
-  --highlight: #ffd18d;
-  color-scheme: dark;
-}
+
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--surface); color: var(--text); }
 a { color: var(--accent); }
