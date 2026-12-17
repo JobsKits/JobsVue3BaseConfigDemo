@@ -4,7 +4,7 @@
 
 ## 一、Vue 3 运行目录
 
-当前目录有 15 组、85 个可运行 Demo 和 2 个子目录。首页、搜索和最近使用采用 Web 名称。联网、权限或本地模拟的前提见对应条目和 [骨架资产盘点](<./Vue 3 App 骨架资产盘点.md>)。
+当前目录有 15 组、86 个可运行 Demo 和 2 个子目录。首页、搜索和最近使用采用 Web 名称。联网、权限或本地模拟的前提见对应条目和 [骨架资产盘点](<./Vue 3 App 骨架资产盘点.md>)。
 
 | Web 分组 | Demo | 子目录 |
 | --- | --- | --- |
@@ -25,6 +25,8 @@
 | 其他 | 2 | 0 |
 
 数据库组的 `IndexedDBDemo` 演示对象仓库、名称前缀索引及事务增删改查。符合条件的旧 Web 样例会在首次打开时导入，原记录保留。 [Vue 页面](../JobsByVuePackages/Demos/src/Sections/database/BrowserDatabase.vue) · [数据层](../JobsByVuePackages/Demos/src/Sections/database/browser-database.js) · [IndexedDB 规范](https://w3c.github.io/IndexedDB/#transaction-construct)
+
+数据库组的 [JobsMobileDB](../JobsByVuePackages/Demos/src/Sections/database/MobileDB.vue) 使用 `JobsMobileDBDemo`，按需加载 [**WebAssembly**](https://webassembly.org/) 共享核心，使用 [**OPFS**](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) 保存分账号消息。[演示逻辑](../Packages/JobsMobileDB/Assets/Demo.mjs) · [实测记录](./JobsMobileDB/Chrome.json)
 
 旧的重复或已替换链接直接打开对应 Web 示例。其余旧链接显示适用条件并提供返回目录入口。Fetch 禁用的 CONNECT 和 TRACE 只保留旧链接说明。 [Fetch 规范](https://fetch.spec.whatwg.org/#forbidden-method)
 

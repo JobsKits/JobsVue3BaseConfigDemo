@@ -46,7 +46,10 @@ test('all Swift reference routes have a visible implementation, a compatible tar
 });
 
 test('the database runs IndexedDB and old database IDs are compatibility links only', () => {
-  assert.deepEqual(findCatalogEntry('database').children.map(({ id, title }) => [id, title]), [['IndexedDBDemo', 'IndexedDB']]);
+  assert.deepEqual(findCatalogEntry('database').children.map(({ id, title }) => [id, title]), [
+    ['IndexedDBDemo', 'IndexedDB'], ['JobsMobileDBDemo', 'JobsMobileDB'],
+  ]);
+  assert.equal(demoRoutes.JobsMobileDBDemo, 'mobileDB');
   assert.equal(demoRoutes.IndexedDBDemo, 'indexedDB');
   for (const id of retiredDatabaseIDs) {
     assert.equal(findCatalogEntry(id), undefined);
@@ -96,4 +99,21 @@ test('preferences restore known values and ignore invalid or unreadable entries'
   assert.deepEqual(prefs.order, ['database']);
   assert.deepEqual(prefs.pinned, ['JobsCountdownDemoVC']);
   assert.equal(restorePreferences({ getItem() { throw new Error('storage blocked'); } }).theme, 'system');
+});
+
+test('JobsMobileDB ships its worker and compiled database ABI', async () => {
+  const root = new URL('./Assets/', import.meta.resolve('@jobs/mobile-db'));
+  const { openDatabase, loadDemo } = await import('@jobs/mobile-db');
+  assert.equal(typeof openDatabase, 'function');
+  assert.equal(typeof loadDemo, 'function');
+  const { readFile } = await import('node:fs/promises');
+  const demo = await import(new URL('Demo.mjs', root));
+  assert.equal(typeof demo.mount, 'function');
+  assert.equal(typeof demo.runDemo, 'function');
+  for (const file of ['Worker.mjs', 'Mobile.mjs']) {
+    assert.ok((await readFile(new URL(file, root))).length > 0, file);
+  }
+  const wasm = new WebAssembly.Module(await readFile(new URL('Mobile.wasm', root)));
+  const names = WebAssembly.Module.exports(wasm).map(item => item.name);
+  for (const symbol of ['mount_db', 'call_db', 'release_db']) assert.ok(names.includes(symbol), symbol);
 });

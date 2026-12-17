@@ -23,7 +23,10 @@ function projectEntries(items) {
 
 export const catalog = swiftCatalog.flatMap((group) => {
     const children = group.id === 'database'
-        ? [{ id: 'IndexedDBDemo', title: 'IndexedDB', icon: 'cylinder.fill', subtitle: webEntryDetails.IndexedDBDemo?.summary }]
+        ? [
+            { id: 'IndexedDBDemo', title: 'IndexedDB', icon: 'cylinder.fill', subtitle: webEntryDetails.IndexedDBDemo?.summary },
+            { id: 'JobsMobileDBDemo', title: 'JobsMobileDB', icon: 'cylinder.fill', subtitle: 'WebAssembly · OPFS' },
+        ]
         : projectEntries(group.children);
     const projected = children.length ? [{ id: group.id, title: webGroupTitles[group.id] ?? group.title, children }] : [];
     if (group.id === 'database') {

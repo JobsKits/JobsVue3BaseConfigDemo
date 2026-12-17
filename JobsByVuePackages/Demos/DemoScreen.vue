@@ -5,6 +5,7 @@ import { demoRoutes } from './src/index.js';
 const demos = {
   timers: defineAsyncComponent(() => import('./src/Sections/timers/Timers.vue')),
   timingGames: defineAsyncComponent(() => import('./src/Sections/shared/TimingGames.vue')),
+  mobileDB: defineAsyncComponent(() => import('./src/Sections/database/MobileDB.vue')),
   indexedDB: defineAsyncComponent(() => import('./src/Sections/database/BrowserDatabase.vue')),
   input: defineAsyncComponent(() => import('./src/Sections/shared/InputLabs.vue')),
   contacts: defineAsyncComponent(() => import('./src/Sections/system-ui/ContactIndex.vue')),

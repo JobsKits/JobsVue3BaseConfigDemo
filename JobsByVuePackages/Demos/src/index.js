@@ -6,6 +6,7 @@ const byKind = {
     input: ['JobsHandwritingDemoVC', 'JobsSwiftSearcherDemoVC'],
     contacts: ['JobsContactIndexDemoVC'],
     indexedDB: ['IndexedDBDemo'],
+    mobileDB: ['JobsMobileDBDemo'],
     network: [
         'JobsNetworkingDemoVC', 'JobsWebSocketDemoVC', 'JobsNetworkingListDemoVC.requestAPI', 'JobsNetworkingListDemoVC.uploadFile',
         'JobsNetworkingListDemoVC.concurrentRequests', 'JobsNetworkingListDemoVC.downloadToLocal',

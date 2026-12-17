@@ -11,8 +11,10 @@
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 本组实现或页面文件有 [BrowserDatabase.vue](<BrowserDatabase.vue>)、[database-localizations.json](<database-localizations.json>)、[browser-database.js](<browser-database.js>)。
+
 | 应用内入口 | 路由 ID | 源码或分派 |
 | --- | --- | --- |
-| IndexedDB | `IndexedDBDemo` | 由本平台演示入口分派，支持状态以入口为准 |
+| [**IndexedDB**](https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API) | `IndexedDBDemo` | 由本平台演示入口分派，支持状态以入口为准 |
+| JobsMobileDB | `JobsMobileDBDemo` | [MobileDB.vue](<MobileDB.vue>) · [操作与验收](<../../../../../README.md#jobs-mobile-db>) |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

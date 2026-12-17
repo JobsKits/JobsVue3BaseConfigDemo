@@ -14,6 +14,7 @@
     "automation": "node Scripts/Tools/browser-inspection.mjs vue3"
   },
   "dependencies": {
+    "@jobs/mobile-db": "file:Packages/JobsMobileDB",
     "@jobs-vue/media-grid": "1.0.0",
     "@jobs-vue/advanced-list": "1.0.0",
     "@jobs-vue/catalog": "1.0.0",
